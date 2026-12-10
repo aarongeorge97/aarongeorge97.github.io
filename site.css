@@ -55,3 +55,5 @@ footer{max-width:1080px;margin:80px auto 40px;padding:20px 28px 0;border-top:1px
 .prose li{margin-bottom:8px}
 .prose .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+.post+.post{margin-top:16px}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 20px}.prose th{text-align:left;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:10px 10px 10px 0;border-bottom:1px solid var(--ink)}.prose td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}

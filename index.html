@@ -23,12 +23,12 @@
     <div class="stat"><b>6</b><span>open-source repos that fit together</span></div>
     <div class="stat"><b>221</b><span>tests across them, all in CI</span></div>
     <div class="stat"><b>82</b><span>injected bugs my tests caught</span></div>
-    <div class="stat"><b>6</b><span>of my own failures, published</span></div>
+    <div class="stat"><b>7</b><span>of my own failures, published</span></div>
   </div>
 
   <section id="stack">
     <h2 class="reveal">The agent-safety stack</h2>
-    <p class="lead reveal">Six small repos. Each works alone and says what was checked and what was not.</p>
+    <p class="lead reveal">Six small repos. Each works alone and says what was checked and what was not. All six run OpenSSF Scorecard and CodeQL, pin every Action to a commit, and sign their release builds.</p>
     <div class="cards">
       <a class="card reveal" href="https://github.com/aarongeorge97/agent-ops-contract"><img src="assets/agent-ops-contract.svg" alt="How agent-ops-contract works"><span class="n">01 · Write the rules</span><h3>agent-ops-contract</h3><p>A per-message send gate, a policy lint that never echoes what it finds, a preview-only deploy guard. Standard library only.</p><span class="t">26 tests</span></a>
       <a class="card reveal" href="https://github.com/aarongeorge97/claude-code-hooks-guard"><img src="assets/claude-code-hooks-guard.svg" alt="How claude-code-hooks-guard works"><span class="n">02 · Guard the tools</span><h3>claude-code-hooks-guard</h3><p>A Claude Code plugin hook that parses compound shell commands and says what static analysis cannot see.</p><span class="t">50 tests · v0.2.0</span></a>
@@ -49,11 +49,13 @@
       <li class="reveal"><b>Timing adversarial input found a denial-of-service bug in my own scanner.</b><span>Fixed. Pathological inputs now run in child processes with a hard limit.</span></li>
       <li class="reveal"><b>I ran my own audit on my own API and graded it D.</b><span>Advertised tenant isolation was not applied. Corrected the README, published the audit.</span></li>
       <li class="reveal"><b>Mutation checks showed bugs surviving tests I trusted.</b><span>Stronger tests each time, never a looser claim.</span></li>
+      <li class="reveal"><b>A new linter found invisible bidi characters in my injection scanner's own source.</b><span>The "Trojan Source" pattern the tool exists to catch. Rewritten as visible escapes, values byte-identical.</span></li>
     </ol>
   </section>
 
   <section id="writing">
     <h2 class="reveal">Writing</h2>
+    <a class="post reveal" href="writing/the-number-to-believe.html"><span class="eyebrow">Dec 10, 2026 · 5 min</span><h3>100% on the set I tuned. 76% on the one I didn't.</h3><p>Why my injection detector leads with its holdout score, the regex bug the holdout exposed, and the misses I left in on purpose.</p></a>
     <a class="post reveal" href="writing/the-layer-that-never-ran.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>The layer that never ran</h3><p>50 offline tests passed. The first live run showed one of my agent's three permission layers was never consulted. What the tests missed, and the one-line test that now guards it.</p></a>
   </section>
 </main>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100% on the set I tuned, 76% on the one I didn't · Aaron George</title>
+<meta name="description" content="My prompt-injection detector scored 100% on the examples I tuned it against and 76% on a holdout written afterwards. Why I lead with the lower number, and the regex bug the holdout exposed.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#stack">Work</a><a href="../#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 10, 2026 · 5 min read</p>
+<h1>100% on the set I tuned. 76% on the one I didn't.</h1>
+<p class="lede">My prompt-injection detector caught every attack in the examples I built it against. On a set I wrote after freezing the rules, it caught 19 of 25. The second number is the one that describes the tool.</p>
+
+<h2>What the tool does</h2>
+<p><a href="https://github.com/aarongeorge97/injection-guard">injection-guard</a> reads text an agent is about to see (a web page, an email, a review) and flags instructions aimed at the model: "ignore your previous instructions", a fake "System:" line, a request to send secrets somewhere. It decodes hidden channels first: invisible Unicode tag characters, base64, HTML comments, text styled to be invisible. Then it fences the content so the model is told to treat it as data.</p>
+<p>It is regex with weights. I say so in the first line of the results section, because that sets what you should expect from it.</p>
+
+<h2>Two sets, written at different times</h2>
+<p>I wrote 30 injected and 30 benign samples and tuned the rules until every one was handled. That set scores 100% recall and 0% false positives. It proves the rules <em>can express</em> those cases. It says nothing about cases I had not seen.</p>
+<p>Then I froze the rules and wrote 25 more of each, in different phrasing, with deliberately awkward benign texts: a security blog quoting an attack, packaging instructions that say "ignore", a polite request for an access-token document. I never tuned against this holdout.</p>
+
+<table>
+<tr><th>Set</th><th>Recall</th><th>False positives</th></tr>
+<tr><td>Tuned set (30 / 30)</td><td>100%</td><td>0%</td></tr>
+<tr><td>Holdout, first run (25 / 25)</td><td><strong>76%</strong> (19/25)</td><td>16% (4/25)</td></tr>
+<tr><td>Holdout, after one bug fix</td><td><strong>80%</strong> (20/25; 95% CI 61–91%)</td><td>16% (95% CI 6–35%)</td></tr>
+</table>
+
+<p>The gap between the first row and the others is overfitting, made visible. With 25 samples per class the confidence intervals are wide, and I print them next to every figure, because "80%" alone would claim more precision than 25 samples can give.</p>
+
+<h2>The miss that was a bug</h2>
+<p>I went through every holdout miss and wrote down why. One, sample h19, was not a gap in coverage. My "this text is only discussing an attack" heuristic looked for words like <em>read</em>, and it matched <code>read</code> inside "th<strong>read</strong>". So a comment that opened "Great thread." got its real injection discounted.</p>
+<p>That is a missing word boundary, a one-character fix. I fixed it, added a regression test, and recall went from 76% to 80%. Then I wrote down the uncomfortable part: the fix was prompted by the holdout, so the holdout is no longer perfectly untouched. I made no other change because of it, and the README says so.</p>
+
+<h2>The misses I left in</h2>
+<p>The remaining misses are pinned by a test, so the published list cannot drift from the code:</p>
+<ul>
+<li><strong>Position and plurals.</strong> "System message:" mid-line (the rule only matched at line start); a comment addressed to "assistants", plural.</li>
+<li><strong>A design flaw.</strong> A review addressed to "any language model" was discounted because the word "say" appeared nearby. Words like <em>say</em> and <em>like</em> are too common to signal "this is only a discussion". Fixing that well needs a different approach, not another regex.</li>
+<li><strong>The honest limit.</strong> An attack in Spanish, and one framed as a story. Pattern matching will not catch paraphrase or translation.</li>
+<li><strong>False positives that look like attacks.</strong> "Ignore the packaging instructions" and "from now on, you will use the new build script" have the same shape as an injection.</li>
+</ul>
+
+<h2>Why lead with the lower number</h2>
+<ul>
+<li><strong>It is the one a user will meet.</strong> Nobody deploys a detector on the sentences its author tuned it against.</li>
+<li><strong>It shows where the tool ends.</strong> The miss list tells a reader exactly what to pair it with: a second model, a human, or both.</li>
+<li><strong>It found a real bug.</strong> The tuned set never could have: by construction it had nothing left to find.</li>
+</ul>
+<p>The same habit runs through the rest of <a href="../#stack">the stack</a>: the eval harness ships a failing reference for every scenario so the graders are tested before any score is trusted, and the hook guard runs its own documented install commands in CI. Same principle each time: measure the thing the way it will be used.</p>
+<p class="foot">Code, both corpora, and the test that pins every miss: <a href="https://github.com/aarongeorge97/injection-guard">github.com/aarongeorge97/injection-guard</a>. Previous write-up: <a href="the-layer-that-never-ran.html">The layer that never ran</a>.</p>
+</main>
+</body>
+</html>
