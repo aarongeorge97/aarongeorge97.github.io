@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The layer that never ran · Aaron George</title>
+<meta name="description" content="My agent claimed three permission layers. 50 offline tests passed. The first live run showed the third layer never ran for any tool the agent could call.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#stack">Work</a><a href="../#stories">What broke</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 10, 2026 · 4 min read</p>
+<h1>The layer that never ran</h1>
+<p class="lede">My agent claimed three permission layers. All 50 offline tests passed. The first live run showed the third layer had never run for any tool the agent was allowed to call.</p>
+
+<h2>What I built</h2>
+<p><a href="https://github.com/aarongeorge97/ops-agent-reference">ops-agent-reference</a> is a small agent on the Claude Agent SDK. It reads synthetic delivery-lane data, drafts a note, and has to end with a structured handoff. The point of the repo is that its rules hold in code, not in the prompt. Before any tool runs, three things must agree:</p>
+<ol>
+<li>the list of tools the model is offered;</li>
+<li>a <code>PreToolUse</code> hook, registered so that if it crashes, the call is blocked rather than allowed;</li>
+<li>a <code>can_use_tool</code> permission callback.</li>
+</ol>
+<p>Defence in depth: if one layer has a bug, the others still hold.</p>
+
+<h2>What the tests said</h2>
+<p>50 tests passed. I also injected 39 bugs into a copy, one at a time: the hook failing open, permissions bypassed, symlinks not resolved, a draft marked as sent. Every one made a test fail. By the usual standard the suite was strong.</p>
+
+<h2>What the live run said</h2>
+<p>The first time I ran the agent against a real model, the SDK printed a warning before anything else: a tool listed in <code>allowed_tools</code> is approved <em>before</em> <code>can_use_tool</code> is consulted. I had listed every permitted tool there. So for every tool the agent could actually call, layer three was never asked. The run itself went fine. The design was quietly one layer thinner than I said it was.</p>
+<p>The tests missed it for a simple reason. They called my callback directly and checked its answers. None of them asked whether the SDK would ever call it.</p>
+
+<h2>The fix, and how I know it worked</h2>
+<p>I left <code>allowed_tools</code> empty, so every call falls through to the callback. A second live run confirmed it: the callback was consulted for both tool calls that got past the hook. Then I made the mistake hard to reintroduce silently: a test now fails if the SDK emits that warning, and the mutation script includes the original configuration as one of its injected bugs.</p>
+
+<h2>What I take from it</h2>
+<ul>
+<li><strong>Test the thing as it is wired, not the parts.</strong> Unit tests proved each layer worked. Only a run through the real framework proved each layer was reached.</li>
+<li><strong>Read the warnings.</strong> The framework told me exactly what was wrong. A test that turns that warning into a failure costs one line.</li>
+<li><strong>Say what was not checked.</strong> The README still says two runs are an existence proof, not a measurement. I have no pass rate across models or prompts, and the stop gate has only fired offline.</li>
+</ul>
+<p>The same thing happened, in a different shape, with <a href="https://github.com/aarongeorge97/claude-code-hooks-guard">my Claude Code hook</a>: 39 tests passed while the documented install crashed on an import, which left the guard silently off. Both times the bug lived in the gap between the code and the way it is actually run.</p>
+<p class="foot">Code, tests and the mutation script: <a href="https://github.com/aarongeorge97/ops-agent-reference">github.com/aarongeorge97/ops-agent-reference</a>.</p>
+</main>
+</body>
+</html>

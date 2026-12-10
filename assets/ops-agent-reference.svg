@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-labelledby="t d">
+<title id="t">How ops-agent-reference keeps an agent inside its rules</title><desc id="d">Three layers must agree before a tool runs: tools offered, a PreToolUse hook that fails closed, and can_use_tool. A Stop hook demands a handoff.</desc>
+<style>
+.bg{fill:#fff}.box{fill:#faf8f4;stroke:#e6dccb;stroke-width:1.5}.deny{fill:#fff1ee;stroke:#ffb4a8}.ok{fill:#f6f0e6;stroke:#cdb58a}
+.t{font:700 15px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#1b1b1b}
+.s{font:500 12px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#6b6b6b}
+.k{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.2px;fill:#8a6d3b}
+.ln{fill:none;stroke:#8a6d3b;stroke-width:2;stroke-dasharray:6 7;animation:f 1.4s linear infinite}
+.lr{fill:none;stroke:#b4493a;stroke-width:2;stroke-dasharray:4 7;animation:f 1.8s linear infinite}
+@keyframes f{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion:reduce){.ln,.lr{animation:none}}
+</style>
+<rect class="bg" width="1100" height="300" rx="16"/>
+<rect class="box" x="20" y="40" width="194" height="110" rx="12"/>
+<text class="k" x="34" y="66">01 · OFFER</text>
+<text class="t" x="34" y="94">Tools offered</text>
+<text class="s" x="34" y="122">Read, Glob, 3 ops tools</text>
+<rect class="box" x="236" y="40" width="194" height="110" rx="12"/>
+<text class="k" x="250" y="66">02 · HOOK</text>
+<text class="t" x="250" y="94">PreToolUse</text>
+<text class="s" x="250" y="122">fails closed</text>
+<path class="ln" d="M214 95 H236"/>
+<rect class="box" x="453" y="40" width="194" height="110" rx="12"/>
+<text class="k" x="467" y="66">03 · CALLBACK</text>
+<text class="t" x="467" y="94">can_use_tool</text>
+<text class="s" x="467" y="122">asked on every call</text>
+<path class="ln" d="M431 95 H453"/>
+<rect class="box" x="669" y="40" width="194" height="110" rx="12"/>
+<text class="k" x="683" y="66">04 · TOOL</text>
+<text class="t" x="683" y="94">Draft, never send</text>
+<text class="s" x="683" y="122">marked NOT SENT</text>
+<path class="ln" d="M647 95 H669"/>
+<rect class="box ok" x="886" y="40" width="194" height="110" rx="12"/>
+<text class="k" x="900" y="66">05 · STOP</text>
+<text class="t" x="900" y="94">Handoff gate</text>
+<text class="s" x="900" y="122">exit 2 without one</text>
+<path class="ln" d="M864 95 H886"/>
+<path class="lr" d="M334 150 V190"/>
+<rect class="box deny" x="236" y="190" width="300" height="78" rx="12"/>
+<text class="k" x="250" y="214" style="fill:#d9480f">DENIED</text>
+<text class="t" x="250" y="236">Outside the allowlist or workspace</text>
+<text class="s" x="250" y="260">symlinks resolved, credential names refused</text>
+<text class="s" x="1080" y="286" text-anchor="end">51 tests · 39 injected bugs caught · 2 live runs</text></svg>

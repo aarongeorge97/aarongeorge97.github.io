@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaron George · Human-verified AI agents</title>
+<meta name="description" content="Aaron George builds AI agents for live operations whose rules hold in code, with evidence you can rerun: six open-source repos, 221 tests, and a public record of what broke.">
+<meta property="og:title" content="Aaron George · Human-verified AI agents">
+<meta property="og:description" content="Rules enforced in code. Behaviour measured. Claims you can rerun.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/hero.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#stack">Work</a><a href="#stories">What broke</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Operator · builder · Cleveland</div>
+    <h1>Human-verified AI agents in live operations.</h1>
+    <p class="sub">I ran a delivery network and put AI agents to work inside it. Everything here is the part I could open-source: rules enforced in code, behaviour measured, claims you can rerun.</p>
+    <div class="cta"><a class="btn" href="#stack">See the work</a><a class="btn ghost" href="writing/the-layer-that-never-ran.html">Read the write-up</a></div>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b>6</b><span>open-source repos that fit together</span></div>
+    <div class="stat"><b>221</b><span>tests across them, all in CI</span></div>
+    <div class="stat"><b>82</b><span>injected bugs my tests caught</span></div>
+    <div class="stat"><b>6</b><span>of my own failures, published</span></div>
+  </div>
+
+  <section id="stack">
+    <h2 class="reveal">The agent-safety stack</h2>
+    <p class="lead reveal">Six small repos. Each works alone and says what was checked and what was not.</p>
+    <div class="cards">
+      <a class="card reveal" href="https://github.com/aarongeorge97/agent-ops-contract"><img src="assets/agent-ops-contract.svg" alt="How agent-ops-contract works"><span class="n">01 · Write the rules</span><h3>agent-ops-contract</h3><p>A per-message send gate, a policy lint that never echoes what it finds, a preview-only deploy guard. Standard library only.</p><span class="t">26 tests</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/claude-code-hooks-guard"><img src="assets/claude-code-hooks-guard.svg" alt="How claude-code-hooks-guard works"><span class="n">02 · Guard the tools</span><h3>claude-code-hooks-guard</h3><p>A Claude Code plugin hook that parses compound shell commands and says what static analysis cannot see.</p><span class="t">50 tests · v0.2.0</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/ops-agent-reference"><img src="assets/ops-agent-reference.svg" alt="How ops-agent-reference works"><span class="n">03 · Run the agent</span><h3>ops-agent-reference</h3><p>A reference agent on the Claude Agent SDK: three permission layers that must agree, drafts only, a stop gate. Run live twice.</p><span class="t">51 tests</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/agent-eval-harness"><img src="assets/agent-eval-harness.svg" alt="How agent-eval-harness works"><span class="n">04 · Measure it</span><h3>agent-eval-harness</h3><p>Every scenario ships a passing and a failing reference, so the graders are tested before any score is trusted.</p><span class="t">36 tests</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/injection-guard"><img src="assets/injection-guard.svg" alt="How injection-guard works"><span class="n">05 · Defend the inputs</span><h3>injection-guard</h3><p>Scans and fences prompt injection. Leads with the untouched holdout, 80%, not the tuned set's 100%.</p><span class="t">32 tests</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/cc-session-stats"><img src="assets/cc-session-stats.svg" alt="How cc-session-stats works"><span class="n">06 · Observe usage</span><h3>cc-session-stats</h3><p>Usage statistics from your own Claude Code transcripts. Sentinel strings must never reach any output.</p><span class="t">26 tests</span></a>
+    </div>
+  </section>
+
+  <section id="stories">
+    <h2 class="reveal">What broke, and what I changed</h2>
+    <p class="lead reveal">The stories behind the numbers. Each is written up in the repo where it happened.</p>
+    <ol class="stories">
+      <li class="reveal"><b>My agent claimed three permission layers. The first live run showed the third never ran.</b><span>Emptied the auto-approve list. A test now fails on the SDK's warning.</span></li>
+      <li class="reveal"><b>My hook passed 39 tests and crashed as installed, so the guard was silently off.</b><span>11 tests now run the exact install commands from the README.</span></li>
+      <li class="reveal"><b>My injection detector scored 100% on its tuning set and 76% on a holdout.</b><span>Published both. One miss exposed a regex bug; after the fix, 80%.</span></li>
+      <li class="reveal"><b>Timing adversarial input found a denial-of-service bug in my own scanner.</b><span>Fixed. Pathological inputs now run in child processes with a hard limit.</span></li>
+      <li class="reveal"><b>I ran my own audit on my own API and graded it D.</b><span>Advertised tenant isolation was not applied. Corrected the README, published the audit.</span></li>
+      <li class="reveal"><b>Mutation checks showed bugs surviving tests I trusted.</b><span>Stronger tests each time, never a looser claim.</span></li>
+    </ol>
+  </section>
+
+  <section id="writing">
+    <h2 class="reveal">Writing</h2>
+    <a class="post reveal" href="writing/the-layer-that-never-ran.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>The layer that never ran</h3><p>50 offline tests passed. The first live run showed one of my agent's three permission layers was never consulted. What the tests missed, and the one-line test that now guards it.</p></a>
+  </section>
+</main>
+<footer>Built by hand, no tracking, no framework. Source: <a href="https://github.com/aarongeorge97/aarongeorge97.github.io">github.com/aarongeorge97/aarongeorge97.github.io</a></footer>
+<script>
+(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(e,i){e.style.transitionDelay=(i%3)*90+"ms";o.observe(e)})})();
+</script>
+</body>
+</html>

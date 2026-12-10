@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="t d">
+  <title id="t">The agent-safety stack</title>
+  <desc id="d">Six repos in a loop: write the rules, enforce them, wire them into an agent, test the model follows them, watch what it reads, see what happened.</desc>
+  <style>
+    .bg{fill:#ffffff}.card{fill:#faf8f4;stroke:#e6dccb;stroke-width:1.5}
+    .n{font:700 17px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#1b1b1b}
+    .v{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.4px;fill:#8a6d3b}
+    .m{font:500 13px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#6b6b6b}
+    .arrow{fill:none;stroke:#8a6d3b;stroke-width:2;stroke-dasharray:6 8;animation:a 1.6s linear infinite}
+    .loop{fill:none;stroke:#b4493a;stroke-width:2;stroke-dasharray:4 8;animation:a 3s linear infinite}
+    .card{animation:rise .7s ease-out both}
+    @keyframes a{to{stroke-dashoffset:-28}}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+    @media (prefers-reduced-motion:reduce){.arrow,.loop,.card{animation:none}}
+  </style>
+  <rect class="bg" width="1200" height="250" rx="18"/>
+  <g>
+    <rect class="card" x="20"  y="40" width="176" height="130" rx="12"/>
+    <text class="v" x="36" y="68">01 · WRITE</text><text class="n" x="36" y="96">agent-ops-</text><text class="n" x="36" y="118">contract</text><text class="m" x="36" y="150">26 tests · 11 mutants</text>
+    <rect class="card" x="216" y="40" width="176" height="130" rx="12" style="animation-delay:.1s"/>
+    <text class="v" x="232" y="68">02 · ENFORCE</text><text class="n" x="232" y="96">claude-code-</text><text class="n" x="232" y="118">hooks-guard</text><text class="m" x="232" y="150">50 tests · plugin</text>
+    <rect class="card" x="412" y="40" width="176" height="130" rx="12" style="animation-delay:.2s"/>
+    <text class="v" x="428" y="68">03 · WIRE</text><text class="n" x="428" y="96">ops-agent-</text><text class="n" x="428" y="118">reference</text><text class="m" x="428" y="150">51 tests · 39 mutants</text>
+    <rect class="card" x="608" y="40" width="176" height="130" rx="12" style="animation-delay:.3s"/>
+    <text class="v" x="624" y="68">04 · MEASURE</text><text class="n" x="624" y="96">agent-eval-</text><text class="n" x="624" y="118">harness</text><text class="m" x="624" y="150">36 tests · Wilson CIs</text>
+    <rect class="card" x="804" y="40" width="176" height="130" rx="12" style="animation-delay:.4s"/>
+    <text class="v" x="820" y="68">05 · WATCH</text><text class="n" x="820" y="96">injection-</text><text class="n" x="820" y="118">guard</text><text class="m" x="820" y="150">80% holdout recall</text>
+    <rect class="card" x="1000" y="40" width="176" height="130" rx="12" style="animation-delay:.5s"/>
+    <text class="v" x="1016" y="68">06 · OBSERVE</text><text class="n" x="1016" y="96">cc-session-</text><text class="n" x="1016" y="118">stats</text><text class="m" x="1016" y="150">privacy-tested</text>
+  </g>
+  <path class="arrow" d="M196 105 H216 M392 105 H412 M588 105 H608 M784 105 H804 M980 105 H1000"/>
+  <path class="loop" d="M1088 170 C1088 230, 108 230, 108 170"/>
+  <text class="m" x="600" y="236" text-anchor="middle">what you observe feeds the next rule</text>
+</svg>
