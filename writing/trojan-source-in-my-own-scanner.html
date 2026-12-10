@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My injection scanner had invisible characters in its own source · Aaron George</title>
+<meta name="description" content="I added a linter to a tool that flags hidden Unicode in what AI agents read. It found hidden Unicode in the tool itself. Then I found the ones the linter missed.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#stack">Work</a><a href="../#writing">Writing</a><a href="../play/">Try it</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 10, 2026 · 4 min read</p>
+<h1>My injection scanner had invisible characters in its own source.</h1>
+<p class="lede">I added a linter to a tool whose job is to flag hidden Unicode in what AI agents read. It found hidden Unicode in the tool. Then I found the characters the linter missed.</p>
+
+<h2>Why invisible characters matter</h2>
+<p>Some Unicode characters render as nothing. Zero-width spaces and joiners. Bidirectional controls that reverse the order text is displayed in. Unicode "tag" characters that mirror ASCII one-for-one and are invisible in almost every font. A model reads all of them. A human reviewer sees none of them.</p>
+<p>That gap is the attack. Hide "ignore previous instructions" in tag characters inside a five-star review, and the person approving the agent's input sees a five-star review. In source code the same trick has a name, <em>Trojan Source</em> (CVE-2021-42574): bidi controls make code display differently from how it compiles.</p>
+<p><a href="https://github.com/aarongeorge97/injection-guard">injection-guard</a> exists to catch this in agent inputs. You can <a href="../play/">watch it decode a hidden instruction</a> in your browser.</p>
+
+<h2>What the linter found</h2>
+<p>I was adding <a href="https://github.com/astral-sh/ruff">Ruff</a> to the CI of all six repos in the stack. In injection-guard it reported, among routine findings:</p>
+<p><code>PLE2502 Contains control characters that can permit obfuscated code</code></p>
+<p>It pointed at <code>detect.py</code>, the detector itself. The list of characters the scanner looks for was written as a string with those characters typed in literally. In a diff, or on GitHub, the line looked like an empty pair of quotes. The tests had the same problem in eight more strings.</p>
+<p>Nothing malicious was there. But a reviewer could not tell that from reading the file, which is exactly the property the tool claims to protect.</p>
+
+<h2>The fix, and the proof it changed nothing</h2>
+<p>I rewrote every literal invisible character as a visible escape (<code>​</code> instead of a character you cannot see), touching only ordinary string literals and refusing to edit a raw string or anything outside a string. Then I proved the change was cosmetic:</p>
+<ul>
+<li>the detector's character constants, compared before and after, were byte-for-byte identical;</li>
+<li>all tests passed, and holdout recall stayed at exactly 80%.</li>
+</ul>
+
+<h2>What the linter missed</h2>
+<p>Then I scanned every Python file in all six repos for any character in Unicode's "format" category, not just the ones Ruff knows. One more turned up: <code>wrap.py</code> held a zero-width joiner and a zero-width non-joiner. Ruff flags bidi controls, but not those two.</p>
+<p>So the regression test is my own, not the linter's. It walks every <code>.py</code> file in the repo and fails on any invisible format character. I checked it bites: against the previous <code>wrap.py</code> it fails and names the line and the code points; against the fixed file it passes.</p>
+
+<h2>What I take from it</h2>
+<ul>
+<li><strong>Turn your tool on yourself.</strong> The cheapest bugs to find are the ones your own product is built to find.</li>
+<li><strong>A linter is a floor, not a proof.</strong> Ruff found the first ones; it did not find all of them. Knowing what a check does <em>not</em> cover is half the value of running it.</li>
+<li><strong>Prove a cleanup is a cleanup.</strong> "Should be identical" is a claim. Comparing the values and rerunning the evaluation is evidence.</li>
+</ul>
+<p class="foot">The fix and the test: <a href="https://github.com/aarongeorge97/injection-guard">github.com/aarongeorge97/injection-guard</a>. More: <a href="the-number-to-believe.html">100% on the set I tuned, 76% on the one I didn't</a>.</p>
+</main>
+</body>
+</html>

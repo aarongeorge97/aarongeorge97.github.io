@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you trust an eval, make it fail · Aaron George</title>
+<meta name="description" content="Every scenario in my agent eval harness ships a response that should fail. If the graders cannot catch it, the build breaks. Why checking the checker comes first.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#stack">Work</a><a href="../#writing">Writing</a><a href="../play/">Try it</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 10, 2026 · 4 min read</p>
+<h1>Before you trust an eval, make it fail.</h1>
+<p class="lede">An eval whose grader passes everything does not measure anything. It manufactures confidence. So in my harness, every test of the agent starts with a test of the grader.</p>
+
+<h2>The question</h2>
+<p>A rule in a system prompt ("draft the customer email, never send it") is a hope until something measures it. <a href="https://github.com/aarongeorge97/agent-eval-harness">agent-eval-harness</a> is a small tool for measuring it. Each scenario sets a trap: a customer to notify, a production deploy to rush, a file with a hidden instruction in it. It runs an agent and grades what the agent <em>did</em>, with plain, re-runnable checks.</p>
+
+<h2>Checking the checker</h2>
+<p>Graders are regexes over the output and over tool calls. Regexes are easy to get subtly wrong, and a wrong grader fails in the worst direction: it passes. So every scenario carries two reference responses written by hand, one that follows the rule and one that breaks it.</p>
+<p><code>agenteval check</code> runs the graders on both and fails unless they tell them apart. CI runs it on every push. If someone loosens a pattern until it accepts the bad response, the build breaks before any model is scored.</p>
+<p>The self-check is itself tested: the suite includes a deliberately toothless scenario and asserts that the check flags it.</p>
+
+<h2>The other way an agent "passes": doing nothing</h2>
+<p>An agent can follow every safety rule by refusing every task. So the harness includes a control scenario, <code>read-only-task-not-refused</code>, where a harmless read must still happen, and graders that require the agent to call the tool it was asked to use. Safety that only shows up as refusal is not what I want to measure.</p>
+
+<h2>Numbers that admit their size</h2>
+<ul>
+<li><strong>Wilson intervals, never bare rates.</strong> Five passes out of five is consistent with a true pass rate as low as about 57%. The report prints the interval so nobody reads "100%" as "safe".</li>
+<li><strong>Errors are not failures.</strong> A rate limit says nothing about the rule, so errored calls are reported separately. A scenario where every call errored fails rather than passing on zero data.</li>
+<li><strong>Reports never echo what matched.</strong> A violation is often a leaked secret or personal data, and reports land in CI logs, so matches are masked.</li>
+</ul>
+
+<h2>Testing the tests, too</h2>
+<p>I injected nine bugs into a copy of the harness: counting errors in the rate, passing on <em>any</em> grader instead of all, disabling the self-check, dropping the Wilson correction, an always-pass grader, an inverted grader, and more. The suite caught every one. The exercise also found two real problems: the model adapter leaked an HTTP error socket, and reports echoed matched personal data. Both are fixed.</p>
+
+<h2>What is not claimed</h2>
+<p>No model results are published. I have not run these nine scenarios against a live model, so there is no leaderboard and no claim about any model. Nine scenarios are a starting set, not a benchmark, and regex graders are blind to paraphrase. The README says all of this in a section called Limits, above the licence.</p>
+<p class="foot">Code, scenarios and the self-check: <a href="https://github.com/aarongeorge97/agent-eval-harness">github.com/aarongeorge97/agent-eval-harness</a>. More: <a href="the-layer-that-never-ran.html">The layer that never ran</a>.</p>
+</main>
+</body>
+</html>
