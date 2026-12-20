@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>It worked on the first message · Aaron George</title>
+<meta name="description" content="A drop-in model API passed my one-message test and failed every time the agent used a tool. Why agents need a round-trip test.">
+<meta property="og:title" content="It worked on the first message">
+<meta property="og:description" content="A drop-in model API passed my one-message test and failed every time the agent used a tool. Why agents need a round-trip test.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#learned">Learned lately</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 19, 2026 · 3 min read</p>
+<h1>It worked on the first message</h1>
+<p class="lede">I moved an agent to a new model through an endpoint that promised to be compatible with the one I already used. It said hello. It called tools. Then it failed, every time, one step later.</p>
+<h2>What I saw</h2>
+<p>The test I ran first was the one everybody runs: send a message, get a reply. It passed. I asked for a tool call, and the model chose the right tool with the right arguments. That passed too.</p>
+<p>In real use, any question that made the agent open a file came back as an error: status 400, with an empty body.</p>
+<h2>The step I had not tested</h2>
+<p>An agent's tool use is a round trip. The model asks for a tool, your code runs it, and then you send the whole conversation back, including the model's own request, so it can finish.</p>
+<figure><svg viewBox="0 0 680 170" role="img" aria-label="Message and tool request succeed. The return trip drops the signature and is rejected."><path d="M90 60 H590" stroke="#e6dccb" stroke-width="3"/><g stroke="#2f6b4f" stroke-width="2" fill="#ebf3ee"><circle cx="90" cy="60" r="30"/><circle cx="340" cy="60" r="30"/></g><circle cx="590" cy="60" r="30" fill="#b4493a"/><path d="M77 60l9 9 17-19M327 60l9 9 17-19" fill="none" stroke="#2f6b4f" stroke-width="3"/><path d="M580 50l20 20M600 50l-20 20" stroke="#fff" stroke-width="3"/><g font-size="15" fill="#1b1b1b" text-anchor="middle"><text x="90" y="118">Send a message</text><text x="340" y="118">Model asks for a tool</text><text x="590" y="118">Send the result back</text></g><g font-size="13" fill="#4a4a4a" text-anchor="middle"><text x="90" y="140">works</text><text x="340" y="140">works, with a signature attached</text><text x="590" y="140">signature missing: 400</text></g></svg><figcaption>The failure sits one step past where a quick test stops.</figcaption></figure>
+<p>This model family attaches a signature to each tool request and expects it back. My agent framework rebuilt the request from the fields it knew about. The signature was not one of them, so it was dropped, and the provider refused the conversation.</p>
+<p>Nothing in the error said so. I found it by replaying requests and changing one field at a time.</p>
+<h2>The fix</h2>
+<p>I stopped using the compatible endpoint and switched to the provider's native one, which the framework already knew how to handle. The same read-a-file question then finished in about 9 seconds.</p>
+<p>The backup plan had a hole of its own. With an invalid key on the first model in the chain, the run stalled instead of moving to the second. I had configured a fallback. I had never made it fall back.</p>
+<h2>What I do differently</h2>
+<ul>
+<li><strong>The smallest honest agent test has a tool in it.</strong> Ask, call, return, answer. Anything shorter is a chatbot test.</li>
+<li><strong>Read &ldquo;compatible&rdquo; as &ldquo;compatible for the cases they tried&rdquo;.</strong> New model features are where it breaks first.</li>
+<li><strong>Break the first model on purpose.</strong> A fallback that has never run is a comment, not a safeguard.</li>
+</ul>
+<p class="foot">Seen in September 2026 with Gemini 3.x through Google's OpenAI-compatible endpoint and one agent framework; it may have changed since. Related: <a href="the-layer-that-never-ran.html">The layer that never ran</a>.</p>
+</main>
+</body>
+</html>

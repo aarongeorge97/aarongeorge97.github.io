@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where 100,000 tokens went · Aaron George</title>
+<meta name="description" content="My assistant agent was slow and expensive. The model was not the problem: 750 skill descriptions and a dead search key were.">
+<meta property="og:title" content="Where 100,000 tokens went">
+<meta property="og:description" content="My assistant agent was slow and expensive. The model was not the problem: 750 skill descriptions and a dead search key were.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#learned">Learned lately</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 19, 2026 · 3 min read</p>
+<h1>Where 100,000 tokens went</h1>
+<p class="lede">I run an assistant agent that answers me by text message. By September it was slow, costly, and sometimes silent. I was ready to blame the model. It was the last thing at fault.</p>
+<h2>The size of a hello</h2>
+<p>I looked at what one turn sent. It was about 100,000 tokens, in a conversation with 18 lines of history. My own instructions were only 25 KB of it.</p>
+<p>The rest was a catalog. The agent framework describes every installed skill in the system prompt so the model knows what it can use. I had installed 750 of them, most of them from one bulk download. I needed three.</p>
+<figure><svg viewBox="0 0 680 150" role="img" aria-label="Tokens per turn: about 100,000 with 750 skills, about 13,700 with 3"><g font-size="15" fill="#4a4a4a"><text x="0" y="18">750 skills installed: ~100,000 tokens a turn</text><text x="0" y="96">3 skills: ~13,700 tokens a turn</text></g><rect y="28" width="680" height="32" rx="6" fill="#e6dccb"/><rect y="106" width="93" height="32" rx="6" fill="#b4493a"/></svg><figcaption>Prompt size for one turn, before and after the trim. The first real reply after it used 13,700 tokens.</figcaption></figure>
+<p>One catch: the old catalog was cached inside the running conversation. The trim did nothing until I started a new one.</p>
+<h2>Still slow</h2>
+<p>Cost was fixed. Speed was not. The same small test took 8 seconds, then 93, then more than 240. I assumed the free model tier was throttling me.</p>
+<p>It was the memory search. At the start of each session the framework tried to index my notes, using one search key that was dead and another that was over its quota. Each failure was retried with a longer wait. The model sat idle behind it.</p>
+<p>With memory search and the model's extra thinking step both switched off, the agent read two files and replied in 3 seconds. I changed the two together, so I can't say exactly how much each one saved.</p>
+<h2>What I do differently</h2>
+<ul>
+<li><strong>Read one full prompt before tuning anything.</strong> The answer was visible in the first request I opened.</li>
+<li><strong>Treat installed as running.</strong> Every skill, plugin and tool description is paid for on every turn, used or not.</li>
+<li><strong>Time the parts, not the reply.</strong> &ldquo;The model is slow&rdquo; was a guess that happened to sound reasonable.</li>
+<li><strong>A dead key should fail loudly.</strong> Retrying politely for four minutes is worse than an error.</li>
+</ul>
+<p class="foot">Measured on my own setup in September 2026. These are single observations, not a benchmark. For looking at your own usage: <a href="https://github.com/aarongeorge97/cc-session-stats">cc-session-stats</a>.</p>
+</main>
+</body>
+</html>

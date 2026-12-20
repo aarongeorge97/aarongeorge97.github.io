@@ -3,35 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaron George · Human-verified AI agents</title>
-<meta name="description" content="Aaron George builds AI agents for live operations whose rules hold in code, with evidence you can rerun: six open-source repos, 222 tests, and a public record of what broke.">
-<meta property="og:title" content="Aaron George · Human-verified AI agents">
-<meta property="og:description" content="Rules enforced in code. Behaviour measured. Claims you can rerun.">
-<meta property="og:image" content="https://aarongeorge97.github.io/assets/hero.svg">
+<title>Aaron George · I ran the trucks, then built the agents</title>
+<meta name="description" content="Aaron George builds AI agents for live operations whose rules hold in code, with evidence you can rerun: six open-source repos, 222 tests, a playable demo, and a public record of what broke.">
+<meta property="og:title" content="Aaron George · I ran the trucks, then built the agents">
+<meta property="og:description" content="Human-verified AI agents for food, logistics and supply chain. Play the approval demo, read what broke.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#stack">Work</a><a href="#stories">What broke</a><a href="#writing">Writing</a><a href="play/">Try it live</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#results">Results</a><a href="#demo">Demo</a><a href="#learned">Learned lately</a><a href="#stack">Code</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
 <main>
-  <div class="hero">
-    <div class="eyebrow">Operator · builder · Cleveland</div>
-    <h1>Human-verified AI agents in live operations.</h1>
-    <p class="sub">I ran a delivery network and put AI agents to work inside it. Everything here is the part I could open-source: rules enforced in code, behaviour measured, claims you can rerun.</p>
-    <div class="cta"><a class="btn" href="play/">Try the injection scanner live</a><a class="btn ghost" href="#stack">See the work</a><a class="btn ghost" href="#writing">Read the write-ups</a></div>
+  <div class="hero split">
+    <div>
+      <h1>I ran the trucks. Then I built the agents.</h1>
+      <p class="sub">I founded SupplyNow: a refrigerated delivery network and the AI that helped run it. Agents drafted, a person approved, and the rules lived in code.</p>
+      <div class="cta"><a class="btn" href="#demo">Take a shift as the human in the loop</a><a class="btn ghost" href="#learned">What I learned lately</a></div>
+    </div>
+    <div class="globe"><canvas id="g" tabindex="0" role="img" aria-label="Rotating globe showing a synthetic hub-and-spoke delivery network. Drag or use arrow keys to turn it."></canvas><small>Drag it. Synthetic network, plain canvas, no libraries.</small></div>
   </div>
-  <div class="stats reveal">
-    <div class="stat"><b>6</b><span>open-source repos that fit together</span></div>
-    <div class="stat"><b>222</b><span>tests across them, all in CI</span></div>
-    <div class="stat"><b>82</b><span>injected bugs my tests caught</span></div>
-    <div class="stat"><b>7</b><span>of my own failures, published</span></div>
-  </div>
+
+  <section id="results">
+    <h2 class="reveal">What the agents changed</h2>
+    <p class="lead reveal">SupplyNow, in live food distribution: from a 2-store pilot to 9 markets in 4 states.</p>
+    <div class="results">
+      <div class="r big reveal"><strong>Stockout leakage</strong><b>6% to 2%</b><span>Where the agents were adopted. Stockouts were caught 2 to 3 days earlier.</span>
+        <svg viewBox="0 0 420 170" role="img" aria-label="Stockout leakage falling from 6 percent before to 2 percent after"><path d="M20 30 C150 30 190 120 400 120 V160 H20Z" fill="#f0e6d4"/><path d="M20 30 C150 30 190 120 400 120" fill="none" stroke="#8a6d3b" stroke-width="3"/><circle cx="20" cy="30" r="6" fill="#1b1b1b"/><circle cx="400" cy="120" r="6" fill="#b4493a"/><text x="34" y="24" font-size="15" fill="#1b1b1b">6% before</text><text x="398" y="104" font-size="15" fill="#1b1b1b" text-anchor="end">2% after</text></svg></div>
+      <div class="r reveal"><b>88%</b><strong>of agent-drafted carts approved</strong><span>Average, whenever a person reviewed one.</span></div>
+      <div class="r reveal"><b>30%+</b><strong>lower fleet spend</strong><span>Average month, 2026 against 2025.</span></div>
+      <div class="r reveal"><b>~7 pts</b><strong>more margin from dynamic pricing</strong><span>Average across key accounts, up to 10.</span></div>
+      <div class="r reveal"><b>29%</b><strong>fewer AI tokens, same volume</strong><span>2025 average to 2026 average.</span></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="hitl reveal" id="hitl">
+      <div><h2>You're the human in the loop</h2><p class="lead">Six drafts from a team of agents. Approve what should happen, hold what shouldn't. Four of them are wrong in ways that look fine at a glance.</p><div class="dots" aria-hidden="true"></div></div>
+      <div class="draft" aria-live="polite"><div class="who"></div><div class="act"></div><ul class="facts"></ul>
+        <div class="choose"><button class="yes" type="button">Approve</button><button class="no" type="button">Hold</button></div>
+        <div class="out" hidden><p class="call"></p><p class="why"></p><p class="layer"></p><button class="next" type="button">Next draft</button></div>
+        <button class="again" type="button" hidden>Run the shift again</button>
+      </div>
+    </div>
+    <noscript><p>The demo needs JavaScript. Everything else on this page works without it.</p></noscript>
+  </section>
+
+  <section id="learned">
+    <h2 class="reveal">What I learned lately</h2>
+    <p class="lead reveal">Four lessons from running my own agents this autumn.</p>
+    <div class="notes">
+      <a class="note wide reveal" href="writing/where-100000-tokens-went.html">
+        <svg viewBox="0 0 480 130" role="img" aria-label="Prompt size per turn: about 100,000 tokens before, 13,700 after"><text x="0" y="18" font-size="14" fill="#4a4a4a">Before: ~100,000 tokens a turn</text><rect y="28" width="480" height="28" rx="6" fill="#e6dccb"/><text x="0" y="84" font-size="14" fill="#4a4a4a">After: ~13,700</text><rect y="94" width="66" height="28" rx="6" fill="#b4493a"/></svg>
+        <time datetime="2026-09">September 2026</time><h3>My agent was reading 750 manuals before every reply</h3><p>The skill catalog was pasted into every prompt. Cutting it to 3 skills shrank each turn by 86%.</p><span class="go">Read: Where 100,000 tokens went</span></a>
+      <a class="note wide reveal" href="writing/it-worked-on-the-first-message.html">
+        <svg viewBox="0 0 480 130" role="img" aria-label="First message succeeds, tool call succeeds, the follow-up request fails with a 400 error"><path d="M70 60 H410" stroke="#e6dccb" stroke-width="3"/><circle cx="70" cy="60" r="26" fill="#ebf3ee" stroke="#2f6b4f" stroke-width="2"/><circle cx="240" cy="60" r="26" fill="#ebf3ee" stroke="#2f6b4f" stroke-width="2"/><circle cx="410" cy="60" r="26" fill="#b4493a"/><path d="M59 60l8 8 14-16M229 60l8 8 14-16" fill="none" stroke="#2f6b4f" stroke-width="3"/><path d="M401 51l18 18M419 51l-18 18" stroke="#fff" stroke-width="3"/><g font-size="14" fill="#4a4a4a" text-anchor="middle"><text x="70" y="114">First message</text><text x="240" y="114">Tool call</text><text x="410" y="114">Follow-up: 400</text></g></svg>
+        <time datetime="2026-09">September 2026</time><h3>&ldquo;Compatible&rdquo; stopped being true on the second request</h3><p>A drop-in API passed every one-message test, then failed each time the agent used a tool. Test the round trip.</p><span class="go">Read: It worked on the first message</span></a>
+      <div class="note wide reveal"><time datetime="2026-09">September 2026</time><h3>My test sent a real message</h3><p>I expected a safety gate to stop it. The edit that switched the gate on had been blocked a moment earlier, so the test went out to my own phone. Now nothing that can send is called in a test without a dry-run switch, and I check the outbound log afterwards.</p></div>
+      <div class="note wide reveal"><time datetime="2026-12">December 2026</time><h3>Scheduled jobs fail by going quiet</h3><p>A daily job of mine skipped days without an error. It only runs while one computer is awake, and nothing told me when it wasn't. A silent job looks the same as a healthy one. The rule I take from it: every report shows when it last ran, and a stale date counts as a failure.</p></div>
+    </div>
+  </section>
 
   <section id="stack">
     <h2 class="reveal">The agent-safety stack</h2>
     <p class="lead reveal">Six small repos. Each works alone and says what was checked and what was not. All six run OpenSSF Scorecard and CodeQL, pin every Action to a commit, and sign their release builds.</p>
     <div class="cards">
       <a class="card reveal" href="https://github.com/aarongeorge97/agent-ops-contract"><img src="assets/agent-ops-contract.svg" alt="How agent-ops-contract works"><span class="n">01 · Write the rules</span><h3>agent-ops-contract</h3><p>A per-message send gate, a policy lint that never echoes what it finds, a preview-only deploy guard. Standard library only.</p><span class="t">26 tests</span></a>
-      <a class="card reveal" href="https://github.com/aarongeorge97/claude-code-hooks-guard"><img src="assets/claude-code-hooks-guard.svg" alt="How claude-code-hooks-guard works"><span class="n">02 · Guard the tools</span><h3>claude-code-hooks-guard</h3><p>A Claude Code plugin hook that parses compound shell commands and says what static analysis cannot see.</p><span class="t">50 tests · v0.2.0</span></a>
+      <a class="card reveal" href="https://github.com/aarongeorge97/claude-code-hooks-guard"><img src="assets/claude-code-hooks-guard.svg" alt="How claude-code-hooks-guard works"><span class="n">02 · Guard the tools</span><h3>claude-code-hooks-guard</h3><p>A Claude Code plugin hook that parses compound shell commands and says what static analysis cannot see.</p><span class="t">50 tests · v0.2.1</span></a>
       <a class="card reveal" href="https://github.com/aarongeorge97/ops-agent-reference"><img src="assets/ops-agent-reference.svg" alt="How ops-agent-reference works"><span class="n">03 · Run the agent</span><h3>ops-agent-reference</h3><p>A reference agent on the Claude Agent SDK: three permission layers that must agree, drafts only, a stop gate. Run live twice.</p><span class="t">51 tests</span></a>
       <a class="card reveal" href="https://github.com/aarongeorge97/agent-eval-harness"><img src="assets/agent-eval-harness.svg" alt="How agent-eval-harness works"><span class="n">04 · Measure it</span><h3>agent-eval-harness</h3><p>Every scenario ships a passing and a failing reference, so the graders are tested before any score is trusted.</p><span class="t">36 tests</span></a>
       <a class="card reveal" href="https://github.com/aarongeorge97/injection-guard"><img src="assets/injection-guard.svg" alt="How injection-guard works"><span class="n">05 · Defend the inputs</span><h3>injection-guard</h3><p>Scans and fences prompt injection. Leads with the untouched holdout, 80%, not the tuned set's 100%.</p><span class="t">33 tests</span></a>
@@ -53,6 +90,15 @@
     </ol>
   </section>
 
+  <section id="more">
+    <h2 class="reveal">More things you can open</h2>
+    <p class="lead reveal">Both run on synthetic data.</p>
+    <div class="shots">
+      <a class="shot reveal" href="https://aarongeorge97.github.io/route-globe/"><img src="assets/shots/route-globe.jpg" alt="Dark dotted globe with hub-and-spoke delivery routes" loading="lazy"><div><h3>route-globe</h3><p>The globe above, full screen. About 300 lines of JavaScript, 19 tests, no map service.</p></div></a>
+      <a class="shot reveal" href="https://github.com/aarongeorge97/agent-mission-control"><img src="assets/shots/agent-mission-control.jpg" alt="Dashboard listing active agents, token cost and a live feed" loading="lazy"><div><h3>agent-mission-control</h3><p>A Next.js dashboard for a fleet of agents. A test fails if any figure is typed in by hand.</p></div></a>
+    </div>
+  </section>
+
   <section id="live">
     <h2 class="reveal">Try it live</h2>
     <p class="lead reveal">The real injection-guard package, running in your browser through Pyodide. Paste a review, an email or a web page. Nothing leaves the page.</p>
@@ -61,10 +107,14 @@
 
   <section id="writing">
     <h2 class="reveal">Writing</h2>
+    <div class="writing">
+    <a class="post reveal" href="writing/where-100000-tokens-went.html"><span class="eyebrow">Dec 19, 2026 · 3 min</span><h3>Where 100,000 tokens went</h3><p>My agent was slow and expensive. The model was not the problem.</p></a>
+    <a class="post reveal" href="writing/it-worked-on-the-first-message.html"><span class="eyebrow">Dec 19, 2026 · 3 min</span><h3>It worked on the first message</h3><p>Why a one-message test says almost nothing about an agent.</p></a>
     <a class="post reveal" href="writing/trojan-source-in-my-own-scanner.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>My injection scanner had invisible characters in its own source.</h3><p>A linter found hidden Unicode in the tool built to catch hidden Unicode. Then I found the characters the linter missed, and wrote the test that now guards it.</p></a>
     <a class="post reveal" href="writing/graders-that-must-fail.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>Before you trust an eval, make it fail.</h3><p>Every scenario in my agent eval harness ships a response that should fail. If the graders cannot catch it, the build breaks.</p></a>
     <a class="post reveal" href="writing/the-number-to-believe.html"><span class="eyebrow">Dec 10, 2026 · 5 min</span><h3>100% on the set I tuned. 76% on the one I didn't.</h3><p>Why my injection detector leads with its holdout score, the regex bug the holdout exposed, and the misses I left in on purpose.</p></a>
     <a class="post reveal" href="writing/the-layer-that-never-ran.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>The layer that never ran</h3><p>50 offline tests passed. The first live run showed one of my agent's three permission layers was never consulted. What the tests missed, and the one-line test that now guards it.</p></a>
+    </div>
   </section>
 </main>
 <footer>Built by hand, no tracking, no framework. Source: <a href="https://github.com/aarongeorge97/aarongeorge97.github.io">github.com/aarongeorge97/aarongeorge97.github.io</a></footer>
@@ -72,6 +122,14 @@
 (function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(e,i){e.style.transitionDelay=(i%3)*90+"ms";o.observe(e)})})();
+</script>
+<script src="globe/geo.js"></script><script src="globe/land.js"></script><script src="globe/cities.js"></script><script src="globe/globe-light.js"></script><script src="hitl.js"></script>
+<script>
+(function(){var c=document.getElementById("g"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var g=new Globe(c,{land:ROUTE_LAND,cities:ROUTE_CITIES,network:Geo.buildNetwork(ROUTE_CITIES,{hubCount:7,seed:7}),reducedMotion:still});
+g.yaw=-75;g.pitch=28;var on=true;
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
+(function loop(t){if(on)g.frame(t);requestAnimationFrame(loop)})(performance.now())})();
 </script>
 </body>
 </html>
