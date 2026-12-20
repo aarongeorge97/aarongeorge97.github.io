@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run the branch · replenishment-lab · Aaron George</title>
+<meta name="description" content="Watch three ordering policies run the same branch for 60 days, then see how many of an agent's mistakes a person needs to check. Synthetic data.">
+<meta property="og:title" content="When should an agent order alone?"><meta property="og:image" content="https://aarongeorge97.github.io/assets/social.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+.lab{padding-top:40px}.lab h1{max-width:16ch}
+.pills{display:inline-flex;position:relative;background:var(--soft);border-radius:999px;padding:4px;flex-wrap:wrap}
+.pills button{border:0;background:none;font:600 14px/1 var(--sans);padding:11px 16px;border-radius:999px;cursor:pointer;color:var(--ink2);transition:background .25s var(--ease),color .25s}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff}.pills button:focus-visible{outline:3px solid #d9c29a;outline-offset:2px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 16px;align-items:center}
+.board{border:1px solid var(--line);border-radius:18px;padding:20px}
+.board canvas{width:100%;height:320px;display:block}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.nums div{background:var(--soft);border-radius:14px;padding:18px}.nums span{display:block;font-size:14px;color:var(--ink2)}.nums b{font:400 34px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.slip{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;margin-top:24px}
+input[type=range]{width:100%;accent-color:#8a6d3b;height:34px}
+.cmp p{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between}.cmp i{display:block;height:20px;border-radius:5px;background:#d9c29a;margin-bottom:16px;transition:width .5s var(--ease)}
+@media(max-width:760px){.nums,.slip{grid-template-columns:1fr}.nums{gap:8px}.nums div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px}.board{padding:12px}.board canvas{height:240px}.pills{border-radius:18px}}
+</style></head><body>
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#demo">Approval demo</a><a href="../writing/check-the-strange-ones.html">Write-up</a><a href="https://github.com/aarongeorge97/replenishment-lab">Source</a></nav></header>
+<main class="lab">
+<h1>Run the branch for 60 days.</h1>
+<p class="sub">Same customers, three ways to decide the order. Red marks are customers who left without their cases. All data is synthetic.</p>
+<div class="bar"><div class="pills" id="b" role="group" aria-label="Branch"></div><div class="pills" id="p" role="group" aria-label="Ordering policy"></div></div>
+<div class="board"><canvas id="c" role="img" aria-label="Stock level by day"></canvas></div>
+<div class="nums"><div><span>Cases short in these 60 days</span><b id="s"></b></div><div><span>Average cases on the shelf</span><b id="h"></b></div><div><span>Cost a day, over 200 test worlds</span><b id="k"></b></div></div>
+<section><h2>How much does a person need to check?</h2>
+<p class="lead">The agent gets 2% of its orders wrong. Slide to change how wrong.</p>
+<div class="slip"><div><input type="range" id="z" min="0" max="4" value="4" step="1" aria-label="Size of the mistake"><p id="zt" style="font:400 28px/1.3 var(--serif);margin:8px 0" aria-live="polite"></p><p class="lead" id="zn" style="margin:0"></p></div>
+<div class="cmp" id="cmp"></div></div>
+<p class="lead" style="margin-top:28px">One product, invented costs, one kind of mistake. The limits are listed in the <a href="https://github.com/aarongeorge97/replenishment-lab#what-this-does-not-show">README</a>.</p></section>
+</main><footer>Computed by <a href="https://github.com/aarongeorge97/replenishment-lab">replenishment-lab</a>; this page only draws the saved results.</footer>
+<script>
+fetch("data.json").then(r=>r.json()).then(D=>{
+const $=i=>document.getElementById(i),names={stable:"Steady branch","high-turnover":"Staff keep changing","flaky-supplier":"Unreliable supplier",textbook:"Textbook rule",tuned:"Tuned rule","q-learning":"Q-learning"};
+let b="flaky-supplier",p="textbook",t0=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pills(id,keys,get,set){$(id).replaceChildren(...keys.map(k=>{const e=document.createElement("button");e.type="button";e.textContent=names[k];e.setAttribute("aria-pressed",k===get());e.onclick=()=>{set(k);[...$(id).children].forEach((x,i)=>x.setAttribute("aria-pressed",keys[i]===k));go()};return e}))}
+pills("b",Object.keys(D.replay),()=>b,k=>b=k);pills("p",["textbook","tuned","q-learning"],()=>p,k=>p=k);
+function go(){const d=D.replay[b][p];$("s").textContent=d.reduce((a,x)=>a+x[1],0);$("h").textContent=Math.round(d.reduce((a,x)=>a+x[0],0)/d.length);$("k").textContent=D.cost[b][p].toFixed(1);t0=performance.now();requestAnimationFrame(draw)}
+function draw(now){const c=$("c"),r=c.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);c.width=r.width*q;c.height=r.height*q;const x=c.getContext("2d");x.scale(q,q);
+const d=D.replay[b][p],top=90,L=34,B=r.height-24,W=r.width-L-6,f=still?1:Math.min(1,(now-t0)/900),n=Math.ceil(d.length*f),Y=v=>B-Math.min(v,top)/top*(B-12),bw=W/d.length;
+x.font="12px -apple-system,sans-serif";x.fillStyle="#4a4a4a";x.strokeStyle="#ececec";for(const v of[0,30,60,90]){x.beginPath();x.moveTo(L,Y(v));x.lineTo(r.width,Y(v));x.stroke();x.fillText(v,4,Y(v)+4)}
+x.fillText("cases on the shelf at close",L+4,12);x.textAlign="right";x.fillText("day 60",r.width-4,r.height-6);x.textAlign="left";x.fillText("day 1",L,r.height-6);
+for(let i=0;i<n;i++){const[s,m]=d[i],X=L+i*bw;x.fillStyle="#d9c29a";x.fillRect(X+1,Y(s),Math.max(1,bw-2),B-Y(s));if(m){x.fillStyle="#b4493a";const h=Math.min(m,40)/top*(B-12);x.fillRect(X+1,B-h,Math.max(1,bw-2),h)}}
+if(f<1)requestAnimationFrame(draw)}
+addEventListener("resize",()=>{t0=0;requestAnimationFrame(draw)});
+const sizes=["1.5","2","3","5","10"],say={"1.5":"Half again too much","2":"Double the order","3":"Three times too much","5":"Five times too much","10":"An extra zero"};
+function slip(){const k=sizes[$("z").value],z=D.slip[k];$("zt").textContent=say[k]+" ("+k+"×)";$("z").setAttribute("aria-valuetext",say[k]);$("zn").textContent="Reading only the unusual orders catches "+Math.round(z.flagged[1]*100)+"% of these, at "+(z.flagged[0]-z.all[0]<.05?"the same cost as":"nearly the same cost as")+" reading every one.";
+$("cmp").replaceChildren(...[["none","No review","#b4493a"],["flagged","Read the unusual ones","#2f6b4f"],["all","Read every order","#d9c29a"]].flatMap(([m,n,c])=>{const a=document.createElement("p"),u=document.createElement("span"),v=document.createElement("span"),i=document.createElement("i");u.textContent=n;v.textContent=z[m][0].toFixed(1)+" a day";a.append(u,v);i.style.width=z[m][0]/36*100+"%";i.style.background=c;return[a,i]}))}
+$("z").oninput=slip;slip();go()});
+</script></body></html>

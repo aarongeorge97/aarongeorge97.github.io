@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the strange ones · Aaron George</title>
+<meta name="description" content="I simulated an agent that sometimes orders ten times too much. Having a person read 4% of its orders was as good as reading all of them.">
+<meta property="og:title" content="Check the strange ones">
+<meta property="og:description" content="I simulated an agent that sometimes orders ten times too much. Having a person read 4% of its orders was as good as reading all of them.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../#learned">Learned lately</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 19, 2026 · 4 min read</p>
+<h1>Check the strange ones</h1>
+<p class="lede">Human review is the safest thing you can add to an agent, and the first thing people stop doing. So I asked a narrower question: how little review can you get away with?</p>
+<h2>The setup</h2>
+<p>I built a small simulator: one product, one branch, one order a day. An agent decides the order. On 2% of orders it slips and adds an extra zero. A person can read every order, read none, or read only the ones more than twice the recent average. The data is synthetic, and every option faces the same customers and the same slips.</p>
+<figure><img src="../assets/replenishment-lab.svg" alt="Simple rule beats Q-learning on three branches; reviewing unusual orders matches reviewing all" style="width:100%"><figcaption>Cost a day across 200 test worlds. Lower is better.</figcaption></figure>
+<h2>Reading 4% of orders was enough</h2>
+<p>With no review, the steady branch costs 33.3 a day. Reading every order brings that to 26.5. Reading only the unusual ones also brings it to 26.5, for 4% of the reading.</p>
+<p>At the branch where stock counts drift, the share rises to 10%. That is the gate doing its job: the messier the place, the more it asks.</p>
+<h2>What slips past</h2>
+<p>An extra zero is easy to spot, so I made the mistakes smaller. At one and a half times the right amount, the light gate catches only 18%. That looks bad until you see the bill: those mistakes cost almost nothing, 26.2 a day with no review against 26.1 with full review.</p>
+<p>The gate misses the mistakes that don't matter, for the same reason they don't matter. They are small.</p>
+<h2>The learner lost</h2>
+<p>I also expected the reinforcement learner to win somewhere. It didn't. A plain reorder level, tuned on past data, beat it on all three branches: 26.2 against 31.0, 30.4 against 35.2, and 34.6 against 46.6. I gave the learner 12 training runs per branch and scored its best one.</p>
+<p>This is one simple learner, not a verdict on the method. But it is a useful habit: before you ship the clever thing, tune the boring thing and make them race.</p>
+<h2>What I take from it</h2>
+<ul>
+<li><strong>Spend attention where the cost is.</strong> A reviewer who reads everything is paying the same price for the safe orders as for the dangerous ones.</li>
+<li><strong>"Unusual" beats "unsure".</strong> The gate never asks the agent how confident it is. It compares the order with recent orders.</li>
+<li><strong>Know what your gate can't see.</strong> This one won't notice the wrong product, or a real rush. Those need their own checks.</li>
+</ul>
+<p class="foot">Try it: <a href="../lab/">run the branch yourself</a>. Code, limits and every number: <a href="https://github.com/aarongeorge97/replenishment-lab">replenishment-lab</a>.</p>
+</main>
+</body>
+</html>

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#results">Results</a><a href="#demo">Demo</a><a href="#learned">Learned lately</a><a href="#stack">Code</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#results">Results</a><a href="#demo">Demo</a><a href="#lab">Lab</a><a href="#learned">Learned lately</a><a href="#stack">Code</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
 <main>
   <div class="hero split">
     <div>
@@ -46,6 +46,22 @@
       </div>
     </div>
     <noscript><p>The demo needs JavaScript. Everything else on this page works without it.</p></noscript>
+  </section>
+
+  <section id="lab">
+    <h2 class="reveal">When should an agent order alone?</h2>
+    <p class="lead reveal">My newest build: a simulator that races a simple reorder rule against a learning agent, then asks how much a person really needs to check. Synthetic data.</p>
+    <a class="labcard reveal" href="lab/"><img src="assets/replenishment-lab.svg" alt="The tuned rule is cheapest on all three branches. Reviewing 4 percent of orders matches reviewing all of them."></a>
+    <div class="cta reveal"><a class="btn" href="lab/">Run the branch</a><a class="btn ghost" href="writing/check-the-strange-ones.html">Read: Check the strange ones</a></div>
+  </section>
+
+  <section id="believe">
+    <h2 class="reveal">What I believe about agents</h2>
+    <div class="beliefs">
+      <div class="reveal"><h3>Confidence is a ledger</h3><p>A number a model gives itself is not confidence. Who confirmed it, what it cost when it was wrong, and whether it still holds: that is.</p></div>
+      <div class="reveal"><h3>Memory should age like a team does</h3><p>Learning from confirmed outcomes is table stakes. The harder problem is what happens when the people who confirmed them leave.</p></div>
+      <div class="reveal"><h3>The margin is in one person's head</h3><p>The rules that live in one location, with one person, are where the money is. Write them down before you automate around them.</p></div>
+    </div>
   </section>
 
   <section id="learned">
@@ -108,6 +124,8 @@
   <section id="writing">
     <h2 class="reveal">Writing</h2>
     <div class="writing">
+    <a class="post reveal" href="writing/check-the-strange-ones.html"><span class="eyebrow">Dec 19, 2026 · 4 min</span><h3>Check the strange ones</h3><p>Having a person read 4% of an agent's orders was as good as reading all of them. Here is what slipped past.</p></a>
+    <a class="post reveal" href="lab/"><span class="eyebrow">Interactive</span><h3>Run the branch for 60 days</h3><p>Same customers, three ways to order. Watch the shelf empty.</p></a>
     <a class="post reveal" href="writing/where-100000-tokens-went.html"><span class="eyebrow">Dec 19, 2026 · 3 min</span><h3>Where 100,000 tokens went</h3><p>My agent was slow and expensive. The model was not the problem.</p></a>
     <a class="post reveal" href="writing/it-worked-on-the-first-message.html"><span class="eyebrow">Dec 19, 2026 · 3 min</span><h3>It worked on the first message</h3><p>Why a one-message test says almost nothing about an agent.</p></a>
     <a class="post reveal" href="writing/trojan-source-in-my-own-scanner.html"><span class="eyebrow">Dec 10, 2026 · 4 min</span><h3>My injection scanner had invisible characters in its own source.</h3><p>A linter found hidden Unicode in the tool built to catch hidden Unicode. Then I found the characters the linter missed, and wrote the test that now guards it.</p></a>
