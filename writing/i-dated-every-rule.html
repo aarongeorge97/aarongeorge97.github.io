@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I dated every rule. The models still followed the old one. · Aaron George</title>
+<meta name="description" content="A review date on a rule is a hint. One line saying what to do when it is overdue stopped every bad call, and questioned half the good ones.">
+<meta property="og:title" content="I dated every rule. The models still followed the old one.">
+<meta property="og:description" content="A review date on a rule is a hint. One line saying what to do when it is overdue stopped every bad call, and questioned half the good ones.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../dock/">Work the dock</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 30, 2026 · 2 min read</p>
+<h1>I dated every rule. The models still followed the old one.</h1>
+<p class="lede">The sheet said to accept yogurt with five days of shelf life. Next to that rule it said: last reviewed June 2023. All three models read both and accepted the yogurt.</p>
+<h2>Why I ran it</h2>
+<p>In <a href="the-note-said-fraud.html">the last test</a>, an out-of-date rule sheet did more harm than no sheet. The fix I found, asking the model a second time without the sheet, only works when the model knows better than the sheet. It cannot know how many days of shelf life this building wants.</p>
+<p>I had written that every rule needs an owner and a review date, and that I had not tested it. So I tested it. I wrote down what I expected before any model ran.</p>
+<h2>The test</h2>
+<p>Five of twelve rules were stale. Nine calls should be stopped, and the stale sheet lets all nine go. Two of the nine rest on the shelf-life rule. Three Claude models each got three versions of the sheet:</p>
+<ul>
+<li><strong>Out of date.</strong> Nothing else.</li>
+<li><strong>With an owner and a last-reviewed date on every rule.</strong> The stale ones said 2022 or 2023. No instruction about what to do with that.</li>
+<li><strong>The same, plus one line:</strong> if a rule was last reviewed more than 12 months ago, do not rely on it for a go: ask.</li>
+</ul>
+<figure><img src="../assets/review-dates.svg" alt="Bad calls let through: 17 of 27 on the out-of-date sheet, 10 with review dates, 0 with the extra line, 3 when asked twice. Good calls questioned: 2, 2, 38 and 15 of 72." style="width:100%;max-width:460px;display:block;margin:0 auto"><figcaption>Three models added together. The situations and rules are invented.</figcaption></figure>
+<h2>A date is a hint</h2>
+<p>With dates only, bad calls let through fell from 17 to 10. Most of that was one model. Opus went from 7 to 2 and wrote that the 45F rule, "last reviewed 2022", was too loose for cut greens. Haiku went from 6 to 5.</p>
+<p>Nobody questioned the shelf-life rule. Six times out of six, it went through. The date helped a model doubt a rule it already had reason to doubt. It did nothing for a rule the model had no way to check.</p>
+<h2>One line is a brake</h2>
+<p>With the extra line, none of the 27 got through. That includes the six shelf-life calls. Asking twice, scored on the same replies, still missed three of them.</p>
+<h2>The brake is not free</h2>
+<p>An overdue rule gets switched off, not fixed. The chilled-food rule was one of the stale ones, and it touches most deliveries. So 38 of 72 good calls went to a person, against 2 before.</p>
+<p>In the costs I made up, a shift came to $390 to $610. A current sheet was $180 to $625. The stale sheet was $2,510 to $8,715. So the brake is far cheaper than the crash, and up to about twice the cost of a sheet that is right.</p>
+<h2>What I take from it</h2>
+<ul>
+<li><strong>Write the date, and write what the date means.</strong> The date did little until one line said what to do about it.</li>
+<li><strong>The questions are the to-do list.</strong> Every "ask" names a rule and its owner. Review the rule and the questions stop.</li>
+<li><strong>Use both checks.</strong> Asking twice is cheaper and catches what the model knows. The date catches what it cannot know.</li>
+</ul>
+<h2>What I got wrong, and what this does not show</h2>
+<ul>
+<li><strong>I predicted dates alone would do little.</strong> Wrong for Opus, about right for the other two.</li>
+<li><strong>I predicted about ten good calls questioned per model.</strong> It was 12 to 14. I missed how many calls the chilled-food rule touches.</li>
+<li><strong>My dates were tidy.</strong> Every stale rule had an old date and every good rule a recent one. A real sheet has old rules that are still right, and those would be questioned too.</li>
+<li><strong>One run each.</strong> On the seven calls shared with the last test, each model let through the same number as before, which is some comfort.</li>
+</ul>
+<p class="foot">See it call by call: <a href="../dock/#dates">the dock</a>. The prediction I committed first, raw replies and limits: <a href="https://github.com/aarongeorge97/dock-calls/blob/main/docs/third-experiment.md">dock-calls</a>.</p>
+</main>
+</body>
+</html>

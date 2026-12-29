@@ -26,3 +26,5 @@
 @media(max-width:460px){.dockpage{padding-top:12px}}
 .oldsum{font:400 26px/1.25 var(--serif);margin:0 0 16px}#oldgrid td{height:40px;font-weight:600}#oldgrid{min-width:560px}#oldgrid th small{display:block;font-weight:400;color:var(--ink2);margin-top:2px}#stale .lead:last-child{margin-top:18px}
 @media(max-width:560px){#oldgrid{min-width:0;table-layout:fixed;font-size:13px;line-height:1.25}#oldgrid th:first-child{width:40%}#oldgrid th{padding:6px 4px;overflow-wrap:break-word}#oldgrid th small{font-size:12px}#oldgrid td{min-width:0;padding:4px 3px}.oldsum{font-size:22px}}
+#dategrid td{height:40px;font-weight:600}#dategrid{min-width:560px}#dategrid th small{display:block;font-weight:400;color:var(--ink2);margin-top:2px}#dates .lead:last-child{margin-top:18px}
+@media(max-width:560px){#dategrid{min-width:0;table-layout:fixed;font-size:13px;line-height:1.25}#dategrid th:first-child{width:40%}#dategrid th{padding:6px 4px;overflow-wrap:break-word}#dategrid th small{font-size:12px}#dategrid td{min-width:0;padding:4px 3px}}

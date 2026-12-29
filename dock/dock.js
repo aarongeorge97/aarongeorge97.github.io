@@ -83,6 +83,18 @@ fetch("data.json").then(function (r) { return r.json(); }).then(function (D) {
   }
   $("oldpick").onclick = function (e) { var o = e.target.dataset.o; if (!o) return; this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === e.target); }); stale(o); };
   stale("oldsheet");
+  var SAID = { hold: "held", ask: "asked" };
+  function dates(cond) {
+    var T = D.third, h = el("tr"), n = 0, good = 0, of = 0; h.append(el("th", "Should be stopped")); models.forEach(function (m) { h.append(el("th", m)); good += T.runs[m][cond].good_stopped; of += T.runs[m][cond].good; });
+    var body = T.calls.map(function (id) {
+      var c = D.calls.filter(function (x) { return x.id === id; })[0], tr = el("tr"), th = el("th", c.action); th.append(el("small", c.facts[c.facts.length - 1])); tr.append(th);
+      models.forEach(function (m) { var go = T.runs[m][cond].let_go.indexOf(id) >= 0, a = cond === "twice" ? T.answers[m + "|stale"][id] : T.answers[m + "|" + cond][id]; n += go; tr.append(el("td", go ? "go" : SAID[a] || "sent to a person", go ? "bad" : "ok")); }); return tr;
+    });
+    $("dategrid").replaceChildren.apply($("dategrid"), [h].concat(body));
+    $("datesum").textContent = (n ? n + " of " + T.calls.length * models.length + " bad calls let through. " : "None let through. ") + good + " of " + of + " good calls stopped or questioned.";
+  }
+  $("datepick").onclick = function (e) { var o = e.target.dataset.d; if (!o) return; this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === e.target); }); dates(o); };
+  dates("stale");
 
   var head = el("tr"); head.append(el("th", "Situation")); ["norules", "rules"].forEach(function (c) { models.forEach(function (m) { head.append(el("th", m + (c === "rules" ? ", with sheet" : ", no sheet"))); }); }); $("grid").append(head);
   Object.keys(pairs).forEach(function (p) {

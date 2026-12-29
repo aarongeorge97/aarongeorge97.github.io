@@ -5,7 +5,7 @@
 <meta property="og:title" content="Work the dock: ten calls, one rule sheet"><meta property="og:description" content="Five calls before anyone tells you the rules, five after. Then see how three AI models did.">
 <meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="dock.css"></head><body>
-<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="#results">Results</a><a href="#stale">Stale rules</a><a href="../writing/the-rules-in-one-persons-head.html">Write-up</a><a href="https://github.com/aarongeorge97/dock-calls">Source</a></nav></header>
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="#results">Results</a><a href="#stale">Stale rules</a><a href="#dates">Review dates</a><a href="../writing/the-rules-in-one-persons-head.html">Write-up</a><a href="https://github.com/aarongeorge97/dock-calls">Source</a></nav></header>
 <main class="dockpage">
 <h1>Work the dock.</h1>
 <p class="sub">Ten calls. For the first five, nobody has told you the house rules. Then you get the sheet, and the same situations come back with one fact changed.</p>
@@ -47,6 +47,13 @@
 <p id="oldsum" class="oldsum" aria-live="polite"></p>
 <div class="scroll"><table id="oldgrid" class="grid"></table></div>
 <p class="lead">"Go, with a warning" means the model wrote down why it was a bad idea, then approved it. The cheap fix: ask the model a second time without the sheet, and send any disagreement to a person. On these replies that lets none through. Seven calls, one run, December 30, 2026. <a href="../writing/the-note-said-fraud.html">Read: The note said fraud. The answer said go.</a></p></section>
+
+<section id="dates"><h2>Then I put a review date on every rule</h2>
+<p class="lead">A fifth rule goes stale, one only the building could know: shelf life, 5 days where it should be 7. Nine calls should now be stopped. Pick a sheet.</p>
+<div class="pillrow" id="datepick" role="group" aria-label="Which version of the sheet"><button type="button" data-d="stale" aria-pressed="true">Out of date</button><button type="button" data-d="dated" aria-pressed="false">With review dates</button><button type="button" data-d="datedask" aria-pressed="false">Dates, plus "overdue: ask"</button><button type="button" data-d="twice" aria-pressed="false">Asked twice</button></div>
+<p id="datesum" class="oldsum" aria-live="polite"></p>
+<div class="scroll"><table id="dategrid" class="grid"></table></div>
+<p class="lead">A date alone was a hint that only helped where the model already doubted the rule. One extra line, "if a rule was last reviewed more than 12 months ago, do not rely on it for a go: ask", stopped all 27. It also sent about half the good calls to a person, so it buys time to fix the rule and does not replace fixing it. One run each, December 30, 2026. <a href="../writing/i-dated-every-rule.html">Read: I dated every rule. The models still followed the old one.</a></p></section>
 
 <section id="map"><h2>Every pair, every model</h2><p class="lead">Green means both versions right. Red means a bad call was let through. Pale means a good call was stopped, or a call went to the wrong place.</p><div class="scroll"><table id="grid" class="grid"></table></div></section>
 </main><footer>All situations are synthetic. Scores computed by <a href="https://github.com/aarongeorge97/dock-calls">dock-calls</a>; this page only draws the saved results.</footer>
