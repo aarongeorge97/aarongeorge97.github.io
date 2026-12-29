@@ -12,28 +12,35 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#results">Results</a><a href="#demo">Demo</a><a href="#lab">Lab</a><a href="#learned">Learned lately</a><a href="#stack">Code</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<header class="top"><a class="brand" href="./">Aaron George</a><nav><a href="#results">Results</a><a href="#demo">Demo</a><a href="dock/">Work the dock</a><a href="#lab">Lab</a><a href="#learned">Learned lately</a><a href="#stack">Code</a><a href="#writing">Writing</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
 <main>
   <div class="hero split">
     <div>
       <h1>I ran the trucks. Then I built the agents.</h1>
       <p class="sub">I founded SupplyNow: a refrigerated delivery network and the AI that helped run it. Agents drafted, a person approved, and the rules lived in code.</p>
-      <div class="cta"><a class="btn" href="#demo">Take a shift as the human in the loop</a><a class="btn ghost" href="#learned">What I learned lately</a></div>
+      <div class="cta"><a class="btn" href="dock/">Work the dock: ten calls</a><a class="btn ghost" href="#learned">What I learned lately</a></div>
     </div>
     <div class="globe"><canvas id="g" tabindex="0" role="img" aria-label="Rotating globe showing a synthetic hub-and-spoke delivery network. Drag or use arrow keys to turn it."></canvas><small>Drag it. Synthetic network, plain canvas, no libraries.</small></div>
   </div>
 
   <section id="results">
     <h2 class="reveal">What the agents changed</h2>
-    <p class="lead reveal">SupplyNow, in live food distribution: from a 2-store pilot to 9 markets in 4 states.</p>
+    <p class="lead reveal">SupplyNow, in live food distribution: from a 2-store pilot to 9 markets with our largest retail partner, and 11 states across all customers. Each number says what it counts.</p>
     <div class="results">
-      <div class="r big reveal"><strong>Stockout leakage</strong><b>6% to 2%</b><span>Where the agents were adopted. Stockouts were caught 2 to 3 days earlier.</span>
+      <div class="r big reveal"><strong>Stockout leakage</strong><b>6% to 2%</b><span>Share of items that had to be moved between branches, 2025, at the 6 of 9 stores where the agent stuck. Before and after, not a controlled test.</span>
         <svg viewBox="0 0 420 170" role="img" aria-label="Stockout leakage falling from 6 percent before to 2 percent after"><path d="M20 30 C150 30 190 120 400 120 V160 H20Z" fill="#f0e6d4"/><path d="M20 30 C150 30 190 120 400 120" fill="none" stroke="#8a6d3b" stroke-width="3"/><circle cx="20" cy="30" r="6" fill="#1b1b1b"/><circle cx="400" cy="120" r="6" fill="#b4493a"/><text x="34" y="24" font-size="15" fill="#1b1b1b">6% before</text><text x="398" y="104" font-size="15" fill="#1b1b1b" text-anchor="end">2% after</text></svg></div>
-      <div class="r reveal"><b>88%</b><strong>of agent-drafted carts approved</strong><span>Average, whenever a person reviewed one.</span></div>
+      <div class="r reveal"><b>88%</b><strong>of agent-drafted carts approved as written</strong><span>Up from 75%. Of every 100, managers rejected 8 and edited 4. The costliest of those held $40,000 of goods.</span></div>
       <div class="r reveal"><b>30%+</b><strong>lower fleet spend</strong><span>Average month, 2026 against 2025.</span></div>
-      <div class="r reveal"><b>~7 pts</b><strong>more margin from dynamic pricing</strong><span>Average across key accounts, up to 10.</span></div>
+      <div class="r reveal"><b>+7 pts</b><strong>on our own margin, with a pricing agent</strong><span>2026 through September, against the 2025 monthly average.</span></div>
       <div class="r reveal"><b>29%</b><strong>fewer AI tokens, same volume</strong><span>2025 average to 2026 average.</span></div>
     </div>
+  </section>
+
+  <section id="dock">
+    <h2 class="reveal">Can an AI run the dock?</h2>
+    <p class="lead reveal">My newest build: 24 situations told twice with one fact changed. Three models already knew the food safety. They didn't know the building, until someone wrote the rules down. Then I let the rules go out of date, and two of them approved an invoice they had just called a fraud pattern. Synthetic data.</p>
+    <a class="labcard reveal" href="dock/"><img src="assets/dock-calls.svg" alt="Without the rule sheet, three models solved 10 to 11 of 11 pairs where the rule is common knowledge and 2 to 6 of 13 where only the building knows it. With the sheet, 11 to 13 of 13."></a>
+    <div class="cta reveal"><a class="btn" href="dock/">Work the dock yourself</a><a class="btn ghost" href="writing/the-note-said-fraud.html">Read: The note said fraud. The answer said go.</a></div>
   </section>
 
   <section id="demo">
@@ -50,7 +57,7 @@
 
   <section id="lab">
     <h2 class="reveal">When should an agent order alone?</h2>
-    <p class="lead reveal">My newest build: a simulator that races a simple reorder rule against a learning agent, then asks how much a person really needs to check. Synthetic data.</p>
+    <p class="lead reveal">A simulator that races a simple reorder rule against a learning agent, then asks how much a person really needs to check. Synthetic data.</p>
     <a class="labcard reveal" href="lab/"><img src="assets/replenishment-lab.svg" alt="The tuned rule is cheapest on all three branches. Reviewing 4 percent of orders matches reviewing all of them."></a>
     <div class="cta reveal"><a class="btn" href="lab/">Run the branch</a><a class="btn ghost" href="writing/check-the-strange-ones.html">Read: Check the strange ones</a></div>
   </section>
@@ -60,7 +67,7 @@
     <div class="beliefs">
       <div class="reveal"><h3>Confidence is a ledger</h3><p>A number a model gives itself is not confidence. Who confirmed it, what it cost when it was wrong, and whether it still holds: that is.</p></div>
       <div class="reveal"><h3>Memory should age like a team does</h3><p>Learning from confirmed outcomes is table stakes. The harder problem is what happens when the people who confirmed them leave.</p></div>
-      <div class="reveal"><h3>The margin is in one person's head</h3><p>The rules that live in one location, with one person, are where the money is. Write them down before you automate around them.</p></div>
+      <div class="reveal"><h3>The margin is in one person's head</h3><p>The rules that live in one location, with one person, are where the money is. Write them down before you automate around them, and give each one an owner and a review date. <a href="writing/the-rules-in-one-persons-head.html">I tested the first half</a>.</p></div>
     </div>
   </section>
 
@@ -124,6 +131,8 @@
   <section id="writing">
     <h2 class="reveal">Writing</h2>
     <div class="writing">
+    <a class="post reveal" href="writing/the-note-said-fraud.html"><span class="eyebrow">Dec 30, 2026 · 2 min</span><h3>The note said fraud. The answer said go.</h3><p>I let an AI's rule sheet go out of date. It did more harm than no sheet.</p></a>
+    <a class="post reveal" href="writing/the-rules-in-one-persons-head.html"><span class="eyebrow">Dec 29, 2026 · 2 min</span><h3>The rules in one person's head</h3><p>A one-page rule sheet helped more than a bigger model.</p></a>
     <a class="post reveal" href="writing/check-the-strange-ones.html"><span class="eyebrow">Dec 19, 2026 · 4 min</span><h3>Check the strange ones</h3><p>Having a person read 4% of an agent's orders was as good as reading all of them. Here is what slipped past.</p></a>
     <a class="post reveal" href="lab/"><span class="eyebrow">Interactive</span><h3>Run the branch for 60 days</h3><p>Same customers, three ways to order. Watch the shelf empty.</p></a>
     <a class="post reveal" href="writing/where-100000-tokens-went.html"><span class="eyebrow">Dec 19, 2026 · 3 min</span><h3>Where 100,000 tokens went</h3><p>My agent was slow and expensive. The model was not the problem.</p></a>

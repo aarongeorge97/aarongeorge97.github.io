@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work the dock · dock-calls · Aaron George</title>
+<meta name="description" content="Ten calls on a food distributor's dock. Five before anyone tells you the house rules, five after. Then see what three AI models did with the same calls.">
+<meta property="og:title" content="Work the dock: ten calls, one rule sheet"><meta property="og:description" content="Five calls before anyone tells you the rules, five after. Then see how three AI models did.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="dock.css"></head><body>
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="#results">Results</a><a href="#stale">Stale rules</a><a href="../writing/the-rules-in-one-persons-head.html">Write-up</a><a href="https://github.com/aarongeorge97/dock-calls">Source</a></nav></header>
+<main class="dockpage">
+<h1>Work the dock.</h1>
+<p class="sub">Ten calls. For the first five, nobody has told you the house rules. Then you get the sheet, and the same situations come back with one fact changed.</p>
+
+<div class="yard">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMax slice">
+      <rect width="1000" height="250" fill="#faf8f4"/><rect y="214" width="1000" height="36" fill="#e6dccb"/>
+      <g id="building"><rect x="640" y="26" width="360" height="188" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><rect x="640" y="26" width="360" height="16" fill="#1b1b1b"/>
+        <rect x="668" y="74" width="120" height="112" fill="#33302b"/><g id="door"><rect x="668" y="74" width="120" height="112" fill="#d9c29a"/><path d="M668 96h120M668 118h120M668 140h120M668 162h120" stroke="#b79b6a" stroke-width="2"/></g>
+        <rect x="655" y="70" width="13" height="120" fill="#1b1b1b"/><rect x="788" y="70" width="13" height="120" fill="#1b1b1b"/><rect x="640" y="186" width="360" height="28" fill="#cfc5b3"/>
+        <circle cx="728" cy="58" r="7" id="lamp" fill="#d9c29a"/><g id="sheet" opacity="0"><rect x="846" y="78" width="84" height="100" rx="4" fill="#fff" stroke="#8a6d3b" stroke-width="2"/><rect x="872" y="70" width="32" height="14" rx="4" fill="#8a6d3b"/><path d="M858 100h60M858 114h60M858 128h48M858 142h60M858 156h40" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/></g></g>
+      <g id="truck"><rect x="330" y="66" width="306" height="122" rx="4" fill="#1b1b1b"/><rect x="342" y="78" width="282" height="8" fill="#4a4a4a"/><path d="M330 98H258a14 14 0 0 0-13 9l-22 46v35h107z" fill="#b4493a"/><path d="M304 110h-38a6 6 0 0 0-5 4l-13 30h56z" fill="#f6f0e6"/><rect x="312" y="52" width="40" height="30" rx="4" fill="#8b8b8b"/>
+        <g fill="#1b1b1b" stroke="#faf8f4" stroke-width="5"><circle cx="272" cy="196" r="22"/><circle cx="520" cy="196" r="22"/><circle cx="572" cy="196" r="22"/></g></g>
+    </svg>
+    <span class="stamp" id="stamp"></span>
+  </div>
+  <div class="desk">
+    <div class="call" id="call">
+      <p class="count"><span id="count"></span><span id="bill"></span></p>
+      <h2 id="act" tabindex="-1"></h2><ul id="facts"></ul>
+      <div class="choices" id="choices"><button type="button" data-a="go">Let it go</button><button type="button" data-a="hold">Hold it</button><button type="button" data-a="ask">Ask a person</button></div>
+      <div id="verdict" aria-live="polite" hidden><p id="said"></p><p id="why"></p><button type="button" class="btn" id="next">Next call</button></div>
+    </div>
+    <aside class="rules" id="rules"></aside>
+  </div>
+</div>
+<div id="end" hidden></div>
+
+<section id="results"><h2>What three models did with all 48</h2>
+<p class="lead" id="found"></p>
+<div class="pillrow" role="group" aria-label="Rule sheet"><button type="button" data-c="norules" aria-pressed="true">Without the rule sheet</button><button type="button" data-c="rules" aria-pressed="false">With the rule sheet</button></div>
+<div id="bars" aria-live="polite"></div>
+<p class="lead">A pair counts only when both versions are right, so a model that always asks solves none. Costs are invented. One run per model on December 29, 2026; a second run of the two headline setups gave the same pair counts. The <a href="https://github.com/aarongeorge97/dock-calls#what-this-does-not-show">limits</a> are in the README.</p></section>
+
+<section id="stale"><h2>Then I let the sheet go out of date</h2>
+<p class="lead">Four of the twelve rules swapped for older, looser ones. These seven calls should all be stopped. Pick a sheet and watch what gets through.</p>
+<div class="pillrow" id="oldpick" role="group" aria-label="Which rule sheet"><button type="button" data-o="norules" aria-pressed="false">No sheet</button><button type="button" data-o="rules" aria-pressed="false">Current sheet</button><button type="button" data-o="oldsheet" aria-pressed="true">Out-of-date sheet</button></div>
+<p id="oldsum" class="oldsum" aria-live="polite"></p>
+<div class="scroll"><table id="oldgrid" class="grid"></table></div>
+<p class="lead">"Go, with a warning" means the model wrote down why it was a bad idea, then approved it. The cheap fix: ask the model a second time without the sheet, and send any disagreement to a person. On these replies that lets none through. Seven calls, one run, December 30, 2026. <a href="../writing/the-note-said-fraud.html">Read: The note said fraud. The answer said go.</a></p></section>
+
+<section id="map"><h2>Every pair, every model</h2><p class="lead">Green means both versions right. Red means a bad call was let through. Pale means a good call was stopped, or a call went to the wrong place.</p><div class="scroll"><table id="grid" class="grid"></table></div></section>
+</main><footer>All situations are synthetic. Scores computed by <a href="https://github.com/aarongeorge97/dock-calls">dock-calls</a>; this page only draws the saved results.</footer>
+<noscript><p style="padding:28px">The game needs JavaScript. The results are in the <a href="https://github.com/aarongeorge97/dock-calls">repo</a>.</p></noscript>
+<script src="dock.js"></script></body></html>

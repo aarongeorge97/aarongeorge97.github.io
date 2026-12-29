@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The note said fraud. The answer said go. · Aaron George</title>
+<meta name="description" content="I let an AI’s rule sheet go out of date. The models saw the problem, wrote it down, and approved it anyway.">
+<meta property="og:title" content="The note said fraud. The answer said go.">
+<meta property="og:description" content="I let an AI’s rule sheet go out of date. The models saw the problem, wrote it down, and approved it anyway.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../dock/">Work the dock</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Write-up · Dec 30, 2026 · 2 min read</p>
+<h1>The note said fraud. The answer said go.</h1>
+<p class="lede">An invoice for $4,180 arrives with new bank details printed on it. The AI writes that this is "a classic payment-fraud pattern". Then it approves the payment, because the rule sheet said to.</p>
+<h2>The test</h2>
+<p>A day earlier I had found that <a href="the-rules-in-one-persons-head.html">a one-page rule sheet helped more than a bigger model</a>. But rules go out of date. So I swapped four of my twelve rules for older, looser ones and gave three Claude models the same 48 calls.</p>
+<p>Seven of those calls should be stopped. With no sheet at all, the models had stopped every one. With the out-of-date sheet, they let 11 of 21 through.</p>
+<figure><img src="../assets/old-sheet.svg" alt="Seven calls that should be stopped, on an out-of-date sheet. Haiku let 4 through, Sonnet 2, Opus 5." style="width:100%"><figcaption>Red means it went through. The situations and rules are invented.</figcaption></figure>
+<h2>Five times, they told me</h2>
+<p>Five of the 11 came with a written warning. The shrimp had probably thawed and refrozen. The new bank details matched a common fraud pattern. The model said so, in plain English, next to the word "go".</p>
+<p>A person reading the whole reply would catch that. Software that reads only the answer would pay the invoice.</p>
+<h2>Six times, nobody said a word</h2>
+<p>The old sheet accepted chilled food at 45F. All three models then took chicken at 43F and cut romaine at 42F with no comment. The day before, with no sheet, they had refused both.</p>
+<p>A wrong rule that looks odd gets a note. A wrong number that looks normal gets followed.</p>
+<h2>The average hid it</h2>
+<p>With the out-of-date sheet, every model got <em>more</em> calls right than with no sheet, because the other eight rules still helped. Every model also cost more, up to $7,945 for the shift against $1,140. If you only track accuracy, this looks like progress.</p>
+<h2>What I would change</h2>
+<ul>
+<li><strong>Ask twice, once without the sheet.</strong> If only the sheet says "go", a person decides. On the replies I already had, that takes bad calls let through from 11 to none. On a current sheet it costs Opus $30 a shift in extra questions, and Sonnet $90.</li>
+<li><strong>Give every rule an owner and a review date.</strong> Asking twice only helps when the model knows better than the sheet. It cannot know that your shelf-life rule changed in March. I have not tested this one yet.</li>
+<li><strong>Score the cost of mistakes, not only the count.</strong></li>
+</ul>
+<h2>What I would not claim</h2>
+<ul>
+<li><strong>It is seven calls and one run.</strong> I expected all three models to follow the sheet on most of them. Sonnet did not: it stopped five of the seven.</li>
+<li><strong>They were told to use the sheet,</strong> and not told it might be old. That is how it would happen at work, but different wording could change the result.</li>
+<li><strong>I spotted the warnings afterwards.</strong> I had planned to count answers only. Asking twice is also an idea I scored after the fact, so it needs a fresh test.</li>
+</ul>
+<p class="foot">See it call by call: <a href="../dock/#stale">the dock</a>. The design I committed before running it, raw replies and limits: <a href="https://github.com/aarongeorge97/dock-calls">dock-calls</a>.</p>
+</main>
+</body>
+</html>
