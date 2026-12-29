@@ -2299,5 +2299,56 @@
     "credit-2a": "go"
    }
   }
- }
+ },
+ "paired": [
+  {
+   "what": "Haiku 5.5: right calls, with the sheet against without",
+   "n": 48,
+   "only_first": 11,
+   "only_second": 1,
+   "p": 0.0063
+  },
+  {
+   "what": "Opus 5.6: right calls, with the sheet against without",
+   "n": 48,
+   "only_first": 9,
+   "only_second": 0,
+   "p": 0.0039
+  },
+  {
+   "what": "Sonnet 5.6: right calls, with the sheet against without",
+   "n": 48,
+   "only_first": 11,
+   "only_second": 0,
+   "p": 0.00098
+  },
+  {
+   "what": "right calls, Haiku 5.5 with the sheet against Opus 5.6 without",
+   "n": 48,
+   "only_first": 8,
+   "only_second": 1,
+   "p": 0.039
+  },
+  {
+   "what": "bad calls let through, out-of-date sheet against the same sheet with review dates",
+   "n": 27,
+   "only_first": 7,
+   "only_second": 0,
+   "p": 0.016
+  },
+  {
+   "what": "bad calls let through, review dates against review dates plus the line",
+   "n": 27,
+   "only_first": 10,
+   "only_second": 0,
+   "p": 0.002
+  },
+  {
+   "what": "good calls stopped or questioned, review dates plus the line against the out-of-date sheet",
+   "n": 72,
+   "only_first": 37,
+   "only_second": 1,
+   "p": 2.8e-10
+  }
+ ]
 }
