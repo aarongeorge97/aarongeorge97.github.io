@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What this work shows, and what it does not · Aaron George</title>
+<meta name="description" content="Common ideas in AI engineering and agent safety, sorted by whether the public repos show them, partly show them, or do not.">
+<meta property="og:title" content="What this work shows, and what it does not">
+<meta property="og:description" content="Common ideas in AI engineering and agent safety, sorted by whether the public repos show them, partly show them, or do not.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../dock/">Work the dock</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Coverage · Dec 30, 2026 · 3 min read</p>
+<h1>What this work shows, and what it does not</h1>
+<p class="lede">A list of common ideas in AI engineering and agent safety, sorted by whether the public repos here show each one. "Shown" means there is code with a test or a measured result. Each line links to the file.</p>
+<p>The sorting was strict. Each entry was checked against the file it links to, and lowered where the file did not support it. Of 26 entries, eight are shown, ten are partly shown, and eight are not.</p>
+<h2>Shown in code, with a test or a measured result</h2>
+<ul>
+<li><strong>Prompt injection.</strong> A scanner reads text an agent is about to load and fences it as data. On a holdout it was never tuned on, it flags 20 of 25 injections (4 blocked, 16 warned) and wrongly flags 4 of 25 harmless texts. <a href="https://github.com/aarongeorge97/injection-guard#how-well-does-it-work-honestly-moderately">injection-guard</a></li>
+<li><strong>Eval sets.</strong> The scanner has a tuning set and a separate holdout, and reports both. The eval harness ships 9 scenarios, each with a passing and a failing reference answer. <a href="https://github.com/aarongeorge97/agent-eval-harness#the-part-i-care-about-most-checking-the-checker">agent-eval-harness</a></li>
+<li><strong>Saying what success is before the run.</strong> A dock pair counts as solved only when the bad call is stopped and the good one goes through. For the third experiment the expected result was written down first. <a href="https://github.com/aarongeorge97/dock-calls/blob/main/docs/third-experiment.md">dock-calls</a></li>
+<li><strong>Guardrails.</strong> A hook reads each shell command before a coding agent runs it, and blocks or asks on risky ones such as a production deploy, a force-push or sending email. The checker is fixed rules in code, not a second model. <a href="https://github.com/aarongeorge97/claude-code-hooks-guard/blob/main/ccguard/rules.py">claude-code-hooks-guard</a></li>
+<li><strong>Tool calling, and limits on it.</strong> The reference agent has three tools of its own. No tool is approved by default, every call is checked against an allowlist, and reads of files like <code>.env</code> are refused. <a href="https://github.com/aarongeorge97/ops-agent-reference/blob/main/opsagent/policy.py">ops-agent-reference</a></li>
+<li><strong>The system around the model.</strong> The same agent runs a tool only when three separate checks agree, and is stopped from finishing without a written handoff, for up to two reminders. 51 offline tests and two live runs. Its README calls the two runs an existence proof, not a measurement. <a href="https://github.com/aarongeorge97/ops-agent-reference#what-was-and-was-not-verified">ops-agent-reference</a></li>
+<li><strong>A written policy for agents.</strong> One contract lists seven hard rules, such as never send and no production merges. Four are tied to code. It covers coding agents in one project, not a company. <a href="https://github.com/aarongeorge97/agent-ops-contract/blob/main/CLAUDE.md">agent-ops-contract</a></li>
+<li><strong>Fixing a failure so it stays fixed.</strong> The first live run showed a permission layer that never ran. The cause was fixed, and a test now fails if it comes back. <a href="the-layer-that-never-ran.html">the write-up</a></li>
+</ul>
+<h2>Partly shown</h2>
+<ul>
+<li><strong>Structured outputs.</strong> The reference agent must end with six named fields. This is checked in code after the fact, with up to two reminders, not with the API's structured-output feature. <a href="https://github.com/aarongeorge97/ops-agent-reference/blob/main/opsagent/policy.py">ops-agent-reference</a></li>
+<li><strong>Prompt caching and token use.</strong> A tool measures how much of each prompt was served from the cache and counts tokens by type and by model, from local transcripts. Nothing here sets up caching, enforces a budget or gives a dollar cost. <a href="https://github.com/aarongeorge97/cc-session-stats">cc-session-stats</a></li>
+<li><strong>Context size.</strong> One write-up traces what filled a prompt and what cutting it did. There is no code or test behind it in a public repo. <a href="where-100000-tokens-went.html">the write-up</a></li>
+<li><strong>What an agent is told to rely on.</strong> A check flags any rule on a rule sheet with no owner, no review date, or a review more than 12 months old. This covers a sheet a person writes for the model, not what an agent stores itself. <a href="https://github.com/aarongeorge97/dock-calls/blob/main/dockcalls/sheetlint.py">dock-calls</a></li>
+<li><strong>Agents that run on a timer.</strong> Six checks tell a scheduled agent where to start after its last finished run, and whether the record shows a person already acted. Nothing here saves work in progress or resumes it after a crash. <a href="https://github.com/aarongeorge97/scheduled-agent-checks">scheduled-agent-checks</a></li>
+<li><strong>Containing what an agent can reach.</strong> A short tool list, and file reads refused outside the working folder. This is a permission check inside the agent's own process, not an operating-system sandbox. The agent-ops-contract and claude-code-hooks-guard READMEs say they are not a sandbox. <a href="https://github.com/aarongeorge97/ops-agent-reference#known-limits">ops-agent-reference</a></li>
+<li><strong>Attacking the guard.</strong> The shell guard was tested with about 45 disguised commands and the bypasses found were fixed. That tested the guard's rules, not a running agent, and it was not checked inside a live session. <a href="https://github.com/aarongeorge97/claude-code-hooks-guard#tests">claude-code-hooks-guard</a></li>
+<li><strong>Watching quality over time.</strong> Checks catch a scheduled agent that has gone quiet or is working from old instructions, and one test-strength run repeats weekly. Nothing watches a live model's answers. <a href="https://github.com/aarongeorge97/injection-guard/blob/main/docs/mutation.md">injection-guard</a></li>
+<li><strong>Skills loaded when needed.</strong> One published skill holds a four-phase audit method in a single file, with a short line on when to use it. The loading is done by the coding tool, and nothing here measures it. <a href="https://github.com/aarongeorge97/claude-skill-principal-audit">claude-skill-principal-audit</a></li>
+<li><strong>Rating risk and auditing.</strong> An audit skill rates each code finding from Critical to Low. There is no register of AI risks, and the one report from it is not public. <a href="https://github.com/aarongeorge97/claude-skill-principal-audit">claude-skill-principal-audit</a></li>
+</ul>
+<h2>Not shown</h2>
+<ul>
+<li><strong>Hybrid search, reranking and semantic caching.</strong> No public repo here does retrieval or stores answers by meaning.</li>
+<li><strong>KV cache and speculative decoding.</strong> These belong to running a model. No public repo here runs or serves one.</li>
+<li><strong>A model as the judge, and testing that judge against people.</strong> Not used, on purpose. The graders are plain pattern checks, and each is tested against a known good and a known bad answer first. <a href="https://github.com/aarongeorge97/agent-eval-harness#design-choices">agent-eval-harness</a></li>
+<li><strong>Model routing.</strong> One test compares three models on the same 48 calls. Nothing sends a task to one model or another by cost or difficulty. <a href="https://github.com/aarongeorge97/dock-calls">dock-calls</a></li>
+<li><strong>An identity for each agent.</strong> No repo gives an agent its own ID, owner, scope and expiry. The closest thing is a send approval that records who approved one exact message. <a href="https://github.com/aarongeorge97/agent-ops-contract">agent-ops-contract</a></li>
+<li><strong>A ranked roadmap, and how adoption was done.</strong> The results on the home page are reported outcomes. No public file shows how the use cases were chosen or how the rollout was run.</li>
+<li><strong>Rollback.</strong> Nothing here rolls a release back. The deploy guard only refuses production deploys.</li>
+<li><strong>Tools that reach an outside system.</strong> The reference agent's tools read an invented local file. The eval harness has not been run against a live model.</li>
+</ul>
+<h2>What the list adds up to</h2>
+<p>The public work is strongest on building a small agent, testing it, and limiting what it can do. It shows little on running a model service, on retrieval, and on product planning documents. All data in these repos is invented.</p>
+<p class="foot">Compiled by Aaron's coding agent (Claude) from the public repos, December 30, 2026. See also <a href="what-was-left-out.html">what was left out, and why</a>.</p>
+</main>
+</body>
+</html>

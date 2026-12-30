@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aaron George · I ran the trucks, then built the agents</title>
-<meta name="description" content="Aaron George builds AI agents for live operations whose rules hold in code, with evidence you can rerun: six open-source repos, 222 tests, a playable demo, and a public record of what broke.">
+<meta name="description" content="Aaron George founded SupplyNow, a refrigerated food delivery network that grew from a 2-store pilot to 9 markets, and built the AI agents that helped run it.">
 <meta property="og:title" content="Aaron George · I ran the trucks, then built the agents">
 <meta property="og:description" content="Human-verified AI agents for food, logistics and supply chain. Play the approval demo, read what broke.">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
   <div class="hero split">
     <div>
       <h1>I ran the trucks. Then I built the agents.</h1>
-      <p class="sub">I founded SupplyNow: a refrigerated delivery network and the AI that helped run it. Agents drafted, a person approved, and the rules lived in code.</p>
-      <div class="cta"><a class="btn" href="dock/">Work the dock: ten calls</a><a class="btn ghost" href="#learned">What I learned lately</a></div>
+      <p class="sub">I founded SupplyNow (Oct 2021 – Sep 2026): a refrigerated delivery network for food distribution, and the AI that helped run it. It grew from a 2-store pilot to 9 markets. Where the stockout agent stuck (6 of 9 stores, 2025), items that had to be moved between branches fell from 6% to 2%. A before and after, not a controlled test.</p>
+      <div class="cta"><a class="btn" href="dock/">Work the dock: ten calls</a><a class="btn ghost" href="#results">See the results</a></div>
     </div>
     <div class="globe"><canvas id="g" tabindex="0" role="img" aria-label="Rotating globe showing a synthetic hub-and-spoke delivery network. Drag or use arrow keys to turn it."></canvas><small>Drag it. Synthetic network, plain canvas, no libraries.</small></div>
   </div>
@@ -65,8 +65,8 @@
   <section id="believe">
     <h2 class="reveal">What I believe about agents</h2>
     <div class="beliefs">
-      <div class="reveal"><h3>Confidence is a ledger</h3><p>A number a model gives itself is not confidence. Who confirmed it, what it cost when it was wrong, and whether it still holds: that is.</p></div>
-      <div class="reveal"><h3>Memory should age like a team does</h3><p>Learning from confirmed outcomes is table stakes. The harder problem is what happens when the people who confirmed them leave.</p></div>
+      <div class="reveal"><h3>Confidence is a ledger</h3><p>A number a model gives itself is not confidence. Who confirmed it, what it cost when it was wrong, and whether it still holds: that is. Not tested yet.</p></div>
+      <div class="reveal"><h3>Memory should age like a team does</h3><p>Learning from confirmed outcomes is table stakes. The harder problem is what happens when the people who confirmed them leave. Not tested yet.</p></div>
       <div class="reveal"><h3>The margin is in one person's head</h3><p>The rules that live in one location, with one person, are where the money is. Write them down before you automate around them, and give each one an owner and a review date. I tested <a href="writing/the-rules-in-one-persons-head.html">the first half</a> and <a href="writing/i-dated-every-rule.html">the second</a>.</p></div>
     </div>
   </section>
@@ -107,7 +107,7 @@
       <li class="reveal"><b>My hook passed 39 tests and crashed as installed, so the guard was silently off.</b><span>11 tests now run the exact install commands from the README.</span></li>
       <li class="reveal"><b>My injection detector scored 100% on its tuning set and 76% on a holdout.</b><span>Published both. One miss exposed a regex bug; after the fix, 80%.</span></li>
       <li class="reveal"><b>Timing adversarial input found a denial-of-service bug in my own scanner.</b><span>Fixed. Pathological inputs now run in child processes with a hard limit.</span></li>
-      <li class="reveal"><b>I ran my own audit on my own API and graded it D.</b><span>Advertised tenant isolation was not applied. Corrected the README, published the audit.</span></li>
+      <li class="reveal"><b>I ran my own audit on my own API and graded it D.</b><span>Advertised tenant isolation was not applied. Corrected the README. The repo is private now, so the report is not public.</span></li>
       <li class="reveal"><b>Mutation checks showed bugs surviving tests I trusted.</b><span>Stronger tests each time, never a looser claim.</span></li>
       <li class="reveal"><b>A new linter found invisible bidi characters in my injection scanner's own source.</b><span>The "Trojan Source" pattern the tool exists to catch. Rewritten as visible escapes, values byte-identical.</span></li>
     </ol>
@@ -131,7 +131,9 @@
   <section id="writing">
     <h2 class="reveal">Writing</h2>
     <div class="writing">
-    <a class="post reveal" href="writing/before-you-schedule-an-agent.html"><span class="eyebrow">Dec 30, 2026 · 3 min</span><h3>Before you schedule an agent: six checks</h3><p>Six ways an agent on a timer went quietly wrong, and the check for each.</p></a>
+    <a class="post reveal" href="writing/what-was-left-out.html"><span class="eyebrow">Dec 30, 2026 · 2 min</span><h3>What was left out, and why</h3><p>Eight things tried and dropped, or left out on purpose, each with the file that shows it.</p></a>
+    <a class="post reveal" href="writing/what-this-shows.html"><span class="eyebrow">Dec 30, 2026 · 3 min</span><h3>What this work shows, and what it does not</h3><p>Common AI engineering ideas, sorted by whether the public repos show them. Eight are not shown.</p></a>
+    <a class="post reveal" href="writing/before-you-schedule-an-agent.html"><span class="eyebrow">Dec 30, 2026 · 3 min</span><h3>Before you schedule an agent: six checks</h3><p>Six events from scheduled agent runs that raised no error, and a check for each.</p></a>
     <a class="post reveal" href="writing/i-dated-every-rule.html"><span class="eyebrow">Dec 30, 2026 · 2 min</span><h3>I dated every rule. The models still followed the old one.</h3><p>A review date is a hint. One line about overdue rules stopped every bad call, at a price.</p></a>
     <a class="post reveal" href="writing/the-note-said-fraud.html"><span class="eyebrow">Dec 30, 2026 · 2 min</span><h3>The note said fraud. The answer said go.</h3><p>I let an AI's rule sheet go out of date. It did more harm than no sheet.</p></a>
     <a class="post reveal" href="writing/the-rules-in-one-persons-head.html"><span class="eyebrow">Dec 29, 2026 · 2 min</span><h3>The rules in one person's head</h3><p>A one-page rule sheet helped more than a bigger model.</p></a>

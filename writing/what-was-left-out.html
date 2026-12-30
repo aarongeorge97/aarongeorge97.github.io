@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What was left out, and why · Aaron George</title>
+<meta name="description" content="Eight things tried and dropped, or left out on purpose, each with the public file that shows it.">
+<meta property="og:title" content="What was left out, and why">
+<meta property="og:description" content="Eight things tried and dropped, or left out on purpose, each with the public file that shows it.">
+<meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="essay">
+<header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../dock/">Work the dock</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
+<main class="prose">
+<p class="kicker">Decisions · Dec 30, 2026 · 2 min read</p>
+<h1>What was left out, and why</h1>
+<p class="lede">Most of this site shows what was built. This page lists eight things that were tried and dropped, or left out on purpose. Each one links to the public file that shows it.</p>
+<h2>1. Q-learning did not replace the reorder rule</h2>
+<p><strong>Decision:</strong> A one-number reorder rule, tuned on past data, stayed. Q-learning did not replace it.</p>
+<p><strong>Why:</strong> The tuned rule was cheaper on all three simulated branches. On the steady branch it cost 26.2 a day against 31.0. With an unreliable supplier, 34.6 against 46.6.</p>
+<p><strong>Limit:</strong> One simple learner on invented data. It does not show that learning methods fail at inventory.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/replenishment-lab#what-it-found">replenishment-lab, "What it found"</a></p>
+<h2>2. A person does not read every order</h2>
+<p><strong>Decision:</strong> Only unusual orders go to a person.</p>
+<p><strong>Why:</strong> In the same simulator the agent slipped on 2% of orders. Reading only the unusual orders cost the same as reading all of them. That was 4% of orders on two branches and 10% on the branch where stock counts drift.</p>
+<p><strong>Limit:</strong> The gate only knows "bigger than usual". A wrong product needs a different check. The simulated reviewer never gets tired.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/replenishment-lab#what-this-does-not-show">replenishment-lab, "What this does not show"</a> · <a href="check-the-strange-ones.html">the write-up</a></p>
+<h2>3. A rule sheet came before a bigger model</h2>
+<p><strong>Decision:</strong> Write the building's rules on one page before paying for a larger model.</p>
+<p><strong>Why:</strong> The smallest model with the sheet solved 22 of 24 pairs. The largest without it solved 16. A second run of each gave 22 and 16 again.</p>
+<p><strong>Limit:</strong> Invented cases. That gap does not pass a correction for running seven tests (p = 0.039). It is what happened here, not a proven ranking.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/dock-calls#is-the-difference-real">dock-calls, "Is the difference real?"</a></p>
+<h2>4. A review date was not accepted as the fix</h2>
+<p><strong>Decision:</strong> Putting an owner and a date on every rule was tested. On its own it was not enough.</p>
+<p><strong>Why:</strong> With dates alone, 10 of 27 bad calls still got through. One extra line, "overdue rule: ask", stopped all 27. The price is published too: 38 of 72 good calls went to a person.</p>
+<p><strong>Limit:</strong> The dates were tidy. Every stale rule had an old date. One run each. The prediction was committed first, and two of the guesses were off.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/dock-calls/blob/main/docs/third-experiment.md">dock-calls, docs/third-experiment.md</a></p>
+<h2>5. The agent has no send tool</h2>
+<p><strong>Decision:</strong> The reference agent can draft a message. It cannot send one. Grep is not offered either.</p>
+<p><strong>Why:</strong> "The agent cannot send anything" is enforced by there being no send tool. Drafts are saved marked as not sent. Grep is left out because searching a folder reads every file in it.</p>
+<p><strong>Limit:</strong> Two live runs. That shows it can work, not how often.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/ops-agent-reference#the-rules-and-where-each-one-is-enforced">ops-agent-reference, "The rules, and where each one is enforced"</a></p>
+<h2>6. No model grades another model, and there is no leaderboard</h2>
+<p><strong>Decision:</strong> The eval harness grades with patterns and tool checks. It includes no results from a live model.</p>
+<p><strong>Why:</strong> Every grade can be explained and run again.</p>
+<p><strong>Limit:</strong> A model can break a rule in words the pattern does not expect. The README says so.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/agent-eval-harness#design-choices">agent-eval-harness, "Design choices"</a> · <a href="https://github.com/aarongeorge97/agent-eval-harness#limits">"Limits"</a></p>
+<h2>7. The scanner was not tuned on its holdout</h2>
+<p><strong>Decision:</strong> The holdout exposed one regex bug. That was fixed and nothing else was changed because of it. The five misses and four false alarms are listed, and a test pins the list.</p>
+<p><strong>Why:</strong> The scanner caught 100% of the injections in the set it was tuned on and 80% (20 of 25) in the holdout. That gap is the overfitting, so the holdout is the number to lead with.</p>
+<p><strong>Limit:</strong> 25 samples per class, so the intervals are wide.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/injection-guard#how-well-does-it-work-honestly-moderately">injection-guard, "How well does it work?"</a></p>
+<h2>8. The checks for a scheduled agent do not run or alert</h2>
+<p><strong>Decision:</strong> scheduled-agent-checks does not schedule anything and does not alert anyone.</p>
+<p><strong>Why:</strong> Something else has to tell a person a report is missing, and that should not be the agent being watched. Every time and fact is passed in, so a check gives the same answer in a test as in a scheduled run.</p>
+<p><strong>Limit:</strong> The checks are new. They have not been run together for any length of time.</p>
+<p><strong>Where it is written:</strong> <a href="https://github.com/aarongeorge97/scheduled-agent-checks#what-this-does-not-do">scheduled-agent-checks, "What this does not do"</a></p>
+<h2>What this page is not</h2>
+<p>A full list. It holds only choices that are written down in a public file. All test data in these repos is invented.</p>
+<p class="foot">Compiled by Aaron's coding agent (Claude) from the public READMEs, December 30, 2026. See also <a href="what-this-shows.html">what this work shows, and what it does not</a>.</p>
+</main>
+</body>
+</html>
