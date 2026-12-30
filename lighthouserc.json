@@ -1,0 +1,41 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": ".",
+      "url": [
+        "http://localhost/dock/index.html",
+        "http://localhost/index.html",
+        "http://localhost/lab/index.html",
+        "http://localhost/play/index.html",
+        "http://localhost/writing/before-you-schedule-an-agent.html",
+        "http://localhost/writing/check-the-strange-ones.html",
+        "http://localhost/writing/graders-that-must-fail.html",
+        "http://localhost/writing/i-dated-every-rule.html",
+        "http://localhost/writing/it-worked-on-the-first-message.html",
+        "http://localhost/writing/the-layer-that-never-ran.html",
+        "http://localhost/writing/the-note-said-fraud.html",
+        "http://localhost/writing/the-number-to-believe.html",
+        "http://localhost/writing/the-rules-in-one-persons-head.html",
+        "http://localhost/writing/trojan-source-in-my-own-scanner.html",
+        "http://localhost/writing/where-100000-tokens-went.html"
+      ],
+      "numberOfRuns": 1
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:performance": [
+          "warn",
+          {
+            "minScore": 0.7
+          }
+        ]
+      }
+    }
+  }
+}
