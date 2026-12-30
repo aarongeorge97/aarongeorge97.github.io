@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Before you schedule an agent: six checks · Aaron George</title>
-<meta name="description" content="Six ways an agent on a timer went quietly wrong on one laptop in a month, and the check that would have caught each.">
+<meta name="description" content="Six ways an agent on a timer went quietly wrong, and a check for each.">
 <meta property="og:title" content="Before you schedule an agent: six checks">
-<meta property="og:description" content="Six ways an agent on a timer went quietly wrong on one laptop in a month, and the check that would have caught each.">
+<meta property="og:description" content="Six ways an agent on a timer went quietly wrong, and a check for each.">
 <meta property="og:image" content="https://aarongeorge97.github.io/assets/social-dock.png">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body class="essay">
 <header class="top"><a class="brand" href="../">Aaron George</a><nav><a href="../dock/">Work the dock</a><a href="../#stack">Code</a><a href="https://github.com/aarongeorge97">GitHub</a></nav></header>
 <main class="prose">
-<p class="kicker">Checklist · Dec 30, 2026 · 3 min read</p>
+<p class="kicker">Checklist · compiled by my coding agent · Dec 30, 2026 · 3 min read</p>
 <h1>Before you schedule an agent: six checks</h1>
 <p class="lede">An agent that runs on a timer has nobody watching it. When it goes wrong, it usually does not crash. It runs, reports, and is quietly out of date.</p>
-<p>These six come from the logs of scheduled agent runs on one laptop in December 2026. Each run read mail, checked a tracker or wrote a draft for a person to send. None of them could send anything. Each item is what happened, then the check.</p>
+<p>These six come from the logs of scheduled agent runs on one laptop. Each run read mail, checked a tracker or wrote a draft for a person to send. None of them could send anything. Each item is what happened, then the check.</p>
 <h2>1. The prompt went stale before the work did</h2>
 <p>A daily task ran with a prompt written about two weeks earlier. The prompt still described the situation as it had been on the day it was written. The agent noticed, because newer notes disagreed with its instructions, and said the task should be updated. The next two runs fired with the same old prompt.</p>
 <p><strong>Check:</strong> keep facts out of the stored prompt. Point the task at one state file and have it read that first. When a run says its instructions are out of date, treat that as a ticket somebody has to close.</p>
@@ -27,7 +27,7 @@
 <p>A weekly task started and its first step needed approval. Nobody was there to give it. The run sat waiting and produced no report. The only sign was a session marked as waiting for input.</p>
 <p><strong>Check:</strong> before scheduling, run the task once by hand and note every approval it asks for. Decide each one on purpose. Then add a second, simple check that tells a person when an expected report has not arrived. Silence should never look like "nothing to report".</p>
 <h2>4. Seven in the morning moved</h2>
-<p>The schedule followed the laptop's clock. When the machine changed time zones, a job meant for one morning ran at a different real time, and "today" meant a different date to the task than to the people it was written for.</p>
+<p>The schedule followed the laptop's clock. When the machine's time zone setting changed, a job meant for one morning ran at a different real time, and "today" meant a different date to the task than to the people it was written for.</p>
 <p><strong>Check:</strong> write the intended time zone into the task, and have it work out dates in that zone, not the machine's.</p>
 <h2>5. It drafted the same message twice</h2>
 <p>The agent could draft but not send. One run wrote a follow-up for a person to send. The next run looked in the sent folder, found the message had not gone, and flagged it as still due. That was the right call. It then wrote a second draft in different words, so there were two competing drafts for one job.</p>
@@ -37,13 +37,13 @@
 <p><strong>Check:</strong> three states, not two: done with evidence, at risk when overdue with none, and unknown. Every report ends with what was not checked.</p>
 <h2>What these have in common</h2>
 <ul>
-<li><strong>In four of the six, the agent caught the problem itself.</strong> That is luck, not design. The task definition would not have caught any of them.</li>
+<li><strong>In four of the six, the agent caught the problem itself.</strong> In only one of those, the last, did the task tell it to. The other three were luck, not design.</li>
 <li><strong>None of them raised an error.</strong> A check that only looks for failures would have passed every one.</li>
 <li><strong>The fix is state, not a better prompt.</strong> A last-run time, a file with the current facts, a record of what a person actually did.</li>
 </ul>
 <h2>What this does not show</h2>
 <ul>
-<li><strong>One machine, one month, a handful of tasks.</strong> It is a list of what went wrong here, not a survey.</li>
+<li><strong>One machine and a handful of tasks.</strong> It is a list of what went wrong here, not a survey.</li>
 <li><strong>No counts.</strong> How often each one happens is not measured.</li>
 <li><strong>The checks are untested as a set.</strong> Each is the plain fix for one event. Nobody has yet run them together for a month.</li>
 </ul>
